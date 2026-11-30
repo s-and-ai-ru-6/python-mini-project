@@ -923,6 +923,22 @@
       "calculator"
     ],
     "path": "expression_parser/main.py"
+  },
+  {
+    "name": "Roman Numeral Converter",
+    "emoji": "🏛️",
+    "category": "utilities",
+    "difficulty": "beginner",
+    "description": "Convert whole numbers from 1 to 3999 into canonical Roman numerals with clear error messages.",
+    "keywords": [
+      "roman",
+      "numerals",
+      "converter",
+      "numbers",
+      "encoding",
+      "validation"
+    ],
+    "path": "utilities/Roman-Numerals/main.py"
   }
 ]
 
