@@ -1,0 +1,128 @@
+{
+  "task": "R26-T056",
+  "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 work/R26-T056/check.py",
+  "test_count": 8,
+  "tool_versions": {
+    "python": "3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "platform": "darwin"
+  },
+  "checks": [
+    {
+      "name": "preconditions_anchor",
+      "anchors": {
+        "source_line_5": "SUIT_CACHE = {}",
+        "source_line_9": "points = []"
+      },
+      "passed": true
+    },
+    {
+      "name": "smallest_valid_input",
+      "inputs": {
+        "cx": 0,
+        "cy": 0,
+        "scale": 0,
+        "invert": false
+      },
+      "expected_count": 360,
+      "actual_count": 360,
+      "sample_expected": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "sample_actual": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_standard",
+      "inputs": {
+        "cx": 100,
+        "cy": 100,
+        "scale": 1,
+        "invert": false
+      },
+      "expected_cardinals": {
+        "0": [
+          100.0,
+          95.0
+        ],
+        "90": [
+          116.0,
+          96.0
+        ],
+        "180": [
+          100.0,
+          117.0
+        ],
+        "270": [
+          84.0,
+          96.0
+        ]
+      },
+      "actual_cardinals": {
+        "0": [
+          100.0,
+          95.0
+        ],
+        "90": [
+          116.0,
+          96.0
+        ],
+        "180": [
+          100.0,
+          117.0
+        ],
+        "270": [
+          84.0,
+          96.0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_inverted",
+      "inputs": {
+        "cx": 100,
+        "cy": 100,
+        "scale": 1,
+        "invert": true
+      },
+      "sample_expected": [
+        [
+          100.0,
+          105.0
+        ],
+        [
+          100.0,
+          83.0
+        ]
+      ],
+      "sample_actual": [
+        [
+          100.0,
+          105.0
+        ],
+        [
+          100.0,
+          83.0
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "status": "PASSED"
+}

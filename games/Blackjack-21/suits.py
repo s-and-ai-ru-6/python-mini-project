@@ -6,6 +6,9 @@ SUIT_CACHE = {}
 
 def get_heart_points(cx, cy, scale, invert=False):
     """Generates pure parametric coordinates for a perfect heart."""
+    # Pygame Y-axis goes down, so we subtract Y normally.
+    # Inverted (for Spades) adds Y to flip upside down.
+    y_sign = 1 if invert else -1
     points = []
     for i in range(360):
         t = math.radians(i)
@@ -14,12 +17,7 @@ def get_heart_points(cx, cy, scale, invert=False):
         x = 16 * (math.sin(t) ** 3)
         y = 13 * math.cos(t) - 5 * math.cos(2*t) - 2 * math.cos(3*t) - math.cos(4*t)
         
-        # Pygame Y-axis goes down, so we subtract Y. 
-        # If inverted (for Spades), we add Y to flip it upside down.
-        if invert:
-            points.append((cx + x * scale, cy + y * scale))
-        else:
-            points.append((cx + x * scale, cy - y * scale))
+        points.append((cx + x * scale, cy + y_sign * y * scale))
     return points
 
 def get_circle_points(cx, cy, r):
