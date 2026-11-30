@@ -1,0 +1,87 @@
+{
+  "task": "R26-T028",
+  "module": "utilities/Leap-Year-Calendar/main.py",
+  "unittest": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m unittest discover -s utilities/Leap-Year-Calendar -p test_*.py",
+    "returncode": 0,
+    "test_count": 5
+  },
+  "tool_versions": {
+    "python": "3.14.3"
+  },
+  "cases": [
+    {
+      "case": "is_leap_year_1900",
+      "input": {
+        "year": 1900
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "case": "is_leap_year_2000",
+      "input": {
+        "year": 2000
+      },
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "case": "is_leap_year_2024",
+      "input": {
+        "year": 2024
+      },
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "case": "is_leap_year_2023",
+      "input": {
+        "year": 2023
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "case": "days_in_month_2024_02",
+      "input": {
+        "year": 2024,
+        "month": 2
+      },
+      "expected": 29,
+      "actual": 29,
+      "passed": true
+    },
+    {
+      "case": "days_in_month_2023_02",
+      "input": {
+        "year": 2023,
+        "month": 2
+      },
+      "expected": 28,
+      "actual": 28,
+      "passed": true
+    },
+    {
+      "case": "invalid_month_leaves_file_intact",
+      "input": {
+        "year": 2024,
+        "month": 13
+      },
+      "expected": {
+        "exception": "ValueError",
+        "file_intact": true
+      },
+      "actual": {
+        "exception": "ValueError",
+        "message": "Invalid month 13: expected an integer from 1 (January) to 12 (December).",
+        "file_intact": true
+      },
+      "passed": true
+    }
+  ]
+}

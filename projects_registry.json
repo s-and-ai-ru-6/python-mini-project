@@ -909,6 +909,22 @@
     "path": "utilities/N-Queens/N-Queens.py"
   },
   {
+    "name": "Leap Year Calendar",
+    "emoji": "📅",
+    "category": "utilities",
+    "difficulty": "beginner",
+    "description": "Detect Gregorian leap years and look up days in a month.",
+    "keywords": [
+      "leap year",
+      "calendar",
+      "gregorian",
+      "days",
+      "month",
+      "utility"
+    ],
+    "path": "utilities/Leap-Year-Calendar/main.py"
+  },
+  {
     "name": "Mathematical Expression Parser",
     "emoji": "🧮",
     "category": "math",
