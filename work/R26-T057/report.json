@@ -1,0 +1,48 @@
+{
+  "task": "R26-T057",
+  "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 work/R26-T057/check.py",
+  "test_count": 10,
+  "tool_versions": {
+    "python": "3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "platform": "darwin"
+  },
+  "checks": [
+    {
+      "name": "preconditions_anchor",
+      "anchors": {
+        "source_line_14": "neighbors = []",
+        "source_line_22": "rows, cols = len(grid), len(grid[0])"
+      },
+      "passed": true
+    },
+    {
+      "name": "smallest_valid_input",
+      "input": "()",
+      "expected_call": "clear",
+      "actual_call": "clear",
+      "return_value": null,
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_posix",
+      "os_name": "posix",
+      "expected_call": "clear",
+      "actual_call": "clear",
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_windows",
+      "os_name": "nt",
+      "expected_call": "cls",
+      "actual_call": "cls",
+      "passed": true
+    },
+    {
+      "name": "documentation_example_executed",
+      "doctest_count": 1,
+      "failures": 0,
+      "passed": true
+    }
+  ],
+  "status": "PASSED"
+}
