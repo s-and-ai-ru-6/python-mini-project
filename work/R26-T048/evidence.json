@@ -1,0 +1,69 @@
+{
+  "task_id": "R26-T048",
+  "target": "utilities/Anagram-Finder/main.py",
+  "checks": [
+    {
+      "name": "contract_listen_example",
+      "input": {
+        "query": "listen",
+        "dictionary": [
+          "silent",
+          "enlist",
+          "listen",
+          "banana"
+        ]
+      },
+      "expected": [
+        "silent",
+        "enlist"
+      ],
+      "actual": [
+        "silent",
+        "enlist"
+      ],
+      "passed": true
+    },
+    {
+      "name": "repeated_letter_multiplicity",
+      "input": {
+        "query": "aabb",
+        "dictionary": [
+          "baba",
+          "abba",
+          "abbb",
+          "aaab",
+          "aabb"
+        ]
+      },
+      "expected": [
+        "baba",
+        "abba"
+      ],
+      "actual": [
+        "baba",
+        "abba"
+      ],
+      "passed": true
+    },
+    {
+      "name": "failure_preserves_existing_file",
+      "input": {
+        "query": "listen",
+        "bad_word": "999"
+      },
+      "expected_file_content": "PRESERVED\n",
+      "actual_file_content": "PRESERVED\n",
+      "error_message": "Invalid dictionary[1] '999': only alphabetic characters are supported. Remove digits, spaces, or punctuation.",
+      "passed": true
+    }
+  ],
+  "native_check": {
+    "command": "/Users/navyakapoor13/Downloads/S&Ai/python-mini-project/.venv/bin/python -m unittest discover -s utilities/Anagram-Finder -p test_*.py -v",
+    "returncode": 0,
+    "ran_count": 6,
+    "output": "test_cli_exit_codes_and_output (test_main.TestAnagramFinder.test_cli_exit_codes_and_output) ... ok\ntest_contract_listen_and_repeated_letters (test_main.TestAnagramFinder.test_contract_listen_and_repeated_letters) ... ok\ntest_failure_leaves_existing_files_intact (test_main.TestAnagramFinder.test_failure_leaves_existing_files_intact) ... ok\ntest_failure_paths_actionable_and_leave_caller_data_intact (test_main.TestAnagramFinder.test_failure_paths_actionable_and_leave_caller_data_intact) ... ok\ntest_import_has_no_side_effects (test_main.TestAnagramFinder.test_import_has_no_side_effects) ... ok\ntest_smallest_valid_input (test_main.TestAnagramFinder.test_smallest_valid_input) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nOK"
+  },
+  "tool_versions": {
+    "python": "3.14.7"
+  }
+}

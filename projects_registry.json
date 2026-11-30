@@ -923,6 +923,21 @@
       "calculator"
     ],
     "path": "expression_parser/main.py"
+  },
+  {
+    "name": "Anagram Finder",
+    "emoji": "🔤",
+    "category": "utilities",
+    "difficulty": "beginner",
+    "description": "Find dictionary words matching a query's exact lowercase letter multiplicities.",
+    "keywords": [
+      "anagram",
+      "words",
+      "dictionary",
+      "letters",
+      "utility"
+    ],
+    "path": "utilities/Anagram-Finder/main.py"
   }
 ]
 
