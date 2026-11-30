@@ -1,4 +1,31 @@
 def main():
+    """Play FLAMES interactively: read two names, print a report, repeat on request.
+
+    Takes no arguments and returns None. Names are read with ``input()``, the report
+    is printed, and the last round is left in module globals (``result``, ``score``, ...).
+
+    Worked example
+    --------------
+    Inputs typed: Ram | Sita | n
+
+    1. Names are lower-cased: ``ram`` and ``sita``.
+    2. Common letters cancel one-for-one: ``a`` leaves both names, so ``r, m`` and
+       ``s, i, t`` remain and ``count = 5``.
+    3. Decisive state transition, the count-out loop: ``index = (index + count - 1)
+       % len(flames)`` then ``flames.pop(index)``. Each pass walks ``count`` places
+       around the remaining letters of F L A M E S and removes the one it lands on.
+       Removed in order: E, M, S, L, A
+    4. Only ``F`` survives, so ``mapping['F']`` gives Friends, and
+       score = 30 + round(2 / 7 * 70) = 50 because 2 of the 7 letters matched.
+
+    Output excerpt::
+
+        Remaining letters: 5
+        Names: Ram & Sita
+        Status: 🤝 FRIENDS 🤝
+        Bond Strength: 50%
+        Result: Friends 🤝
+    """
     global char, choice, count, final, flames, index, mapping, matched_chars, name1, name1_list, name2, name2_list, original_name1, original_name2, result, score, share_text, total_len, valid_game
 
     # Session statistics tracker
