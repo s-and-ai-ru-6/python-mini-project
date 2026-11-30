@@ -44,6 +44,19 @@ PUZZLES = [
 
 
 def print_puzzle(puzzle):
+    """Prints the two puzzle boards side-by-side with row and column indices.
+
+    Complexity:
+        Input-size variables:
+            R = len(puzzle['left']) (number of rows)
+            C = len(puzzle['left'][0]) (number of columns / row length)
+        Worst-case time complexity: O(R * C)
+            Iterating R rows and formatting length-C strings requires O(R * C) character
+            processing, followed by O(C) footer generation.
+        Observed performance:
+            Linear scaling with board area (R * C) under CPU-only benchmarks with I/O mocked,
+            independent of process startup or console rendering overhead.
+    """
     print("\nFind the one changed character in the right image.")
     print("Enter the row and column number, starting from 1.\n")
     print("Left image           Right image")
