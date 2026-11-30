@@ -1,0 +1,17 @@
+command: /Users/sahilsewani/python-mini-project/.venv/bin/python3 -m unittest discover -v -s math/Prime-Number-Analyzer -p test_is_prime_repeatability.py
+python: 3.15.2 (macOS-27.2.1-arm64-arm-64bit-Mach-O)
+tests run: 7
+exit code: 0
+
+test_fixture_literals (test_is_prime_repeatability.IsPrimeRepeatability.test_fixture_literals) ... ok
+test_import_does_not_run_main_or_read_input (test_is_prime_repeatability.IsPrimeRepeatability.test_import_does_not_run_main_or_read_input) ... ok
+test_matches_naive_definition (test_is_prime_repeatability.IsPrimeRepeatability.test_matches_naive_definition) ... ok
+test_module_state_not_modified_by_calls (test_is_prime_repeatability.IsPrimeRepeatability.test_module_state_not_modified_by_calls) ... ok
+test_same_fixture_twice_in_fresh_state (test_is_prime_repeatability.IsPrimeRepeatability.test_same_fixture_twice_in_fresh_state) ... ok
+test_sieve_through_12_agrees_with_is_prime (test_is_prime_repeatability.IsPrimeRepeatability.test_sieve_through_12_agrees_with_is_prime) ... ok
+test_unaffected_by_other_valid_input (test_is_prime_repeatability.IsPrimeRepeatability.test_unaffected_by_other_valid_input) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK
