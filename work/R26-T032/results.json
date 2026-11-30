@@ -1,0 +1,196 @@
+{
+  "task": "R26-T032",
+  "module": "utilities/Markdown-PDF-Converter/markdown_to_pdf.py",
+  "function": "setup_styles",
+  "pytest": {
+    "command": "/Users/shauryaveersinghrohta/Documents/SNAI_Tasks/python-mini-project/.venv/bin/python -m pytest -c /Users/shauryaveersinghrohta/Documents/SNAI_Tasks/python-mini-project/pyproject.toml /Users/shauryaveersinghrohta/Documents/SNAI_Tasks/python-mini-project/tests/test_markdown_to_pdf_styles.py -v --tb=short",
+    "returncode": 0,
+    "passed_count": 7
+  },
+  "tool_versions": {
+    "python": "3.12.13",
+    "pytest": "9.2.0",
+    "reportlab": "4.5.1",
+    "markdown2": "2.5.5"
+  },
+  "cases": [
+    {
+      "case": "smallest_valid_input",
+      "partition": "valid_boundary",
+      "precondition_source_lines": "lines 85-189 (REQUIRED_STYLE_THEME_KEYS)",
+      "input": {
+        "font_family_headings": "Times-Roman",
+        "font_family_body": "Helvetica",
+        "h1": "#000000",
+        "h2": "#111111",
+        "h3": "#222222",
+        "text": "#333333",
+        "quote_text": "#444444",
+        "table_header_text": "#FFFFFF"
+      },
+      "expected": {
+        "Heading1.fontName": "Times-Roman",
+        "Heading1.fontSize": 24,
+        "Heading1.textColor": "Color(0,0,0,1)",
+        "QuoteParaStyle.fontName": "Helvetica-Oblique",
+        "TableHeaderStyle.textColor": "Color(1,1,1,1)"
+      },
+      "actual": {
+        "Heading1.fontName": "Times-Roman",
+        "Heading1.fontSize": 24,
+        "Heading1.textColor": "Color(0,0,0,1)",
+        "QuoteParaStyle.fontName": "Helvetica-Oblique",
+        "TableHeaderStyle.textColor": "Color(1,1,1,1)"
+      },
+      "passed": true
+    },
+    {
+      "case": "ordinary_classic_theme",
+      "partition": "valid_interior",
+      "precondition_source_lines": "lines 25-43 (THEMES['Classic']), line 87",
+      "input": {
+        "background": "#FFFFFF",
+        "text": "#2C3E50",
+        "h1": "#1A365D",
+        "h2": "#2C3E50",
+        "h3": "#34495E",
+        "accent": "#2980B9",
+        "code_bg": "#F8F9F9",
+        "code_text": "#C0392B",
+        "quote_bg": "#F4F6F6",
+        "quote_text": "#7F8C8D",
+        "quote_border": "#BDC3C7",
+        "table_header_bg": "#34495E",
+        "table_header_text": "#FFFFFF",
+        "table_row_bg1": "#FFFFFF",
+        "table_row_bg2": "#F2F4F4",
+        "font_family_headings": "Times-Roman",
+        "font_family_body": "Helvetica"
+      },
+      "expected": {
+        "Heading1.textColor": "Color(.101961,.211765,.364706,1)",
+        "Normal.textColor": "Color(.172549,.243137,.313725,1)",
+        "QuoteParaStyle.fontName": "Helvetica-Oblique",
+        "QuoteParaStyle.textColor": "Color(.498039,.54902,.552941,1)"
+      },
+      "actual": {
+        "Heading1.textColor": "Color(.101961,.211765,.364706,1)",
+        "Normal.textColor": "Color(.172549,.243137,.313725,1)",
+        "QuoteParaStyle.fontName": "Helvetica-Oblique",
+        "QuoteParaStyle.textColor": "Color(.498039,.54902,.552941,1)"
+      },
+      "passed": true
+    },
+    {
+      "case": "non_helvetica_body_font",
+      "partition": "valid_boundary",
+      "precondition_source_lines": "line 163 (font_family_body == 'Helvetica' branch)",
+      "input": {
+        "font_family_headings": "Times-Roman",
+        "font_family_body": "Times-Roman",
+        "h1": "#000000",
+        "h2": "#111111",
+        "h3": "#222222",
+        "text": "#333333",
+        "quote_text": "#444444",
+        "table_header_text": "#FFFFFF"
+      },
+      "expected": {
+        "QuoteParaStyle.fontName": "Times-Italic"
+      },
+      "actual": {
+        "QuoteParaStyle.fontName": "Times-Italic"
+      },
+      "passed": true
+    },
+    {
+      "case": "missing_bodytext_in_stylesheet",
+      "partition": "valid_boundary",
+      "precondition_source_lines": "line 131 (`if 'BodyText' in styles:`)",
+      "input": {
+        "theme": {
+          "font_family_headings": "Times-Roman",
+          "font_family_body": "Helvetica",
+          "h1": "#000000",
+          "h2": "#111111",
+          "h3": "#222222",
+          "text": "#333333",
+          "quote_text": "#444444",
+          "table_header_text": "#FFFFFF"
+        },
+        "stylesheet_has_BodyText": false
+      },
+      "expected": {
+        "BodyText_present": false
+      },
+      "actual": {
+        "BodyText_present": false
+      },
+      "passed": true
+    },
+    {
+      "case": "missing_required_key",
+      "partition": "explicitly_unsupported",
+      "precondition_source_lines": "lines 85-106 & 175 (table_header_text required)",
+      "input": {
+        "font_family_headings": "Times-Roman",
+        "font_family_body": "Helvetica",
+        "h1": "#000000",
+        "h2": "#111111",
+        "h3": "#222222",
+        "text": "#333333",
+        "quote_text": "#444444"
+      },
+      "expected": {
+        "exception": "KeyError",
+        "args": [
+          "table_header_text"
+        ]
+      },
+      "actual": {
+        "exception": "KeyError",
+        "args": [
+          "table_header_text"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "invalid_hex_color",
+      "partition": "explicitly_unsupported",
+      "precondition_source_lines": "line 93 (colors.HexColor(theme['h1']))",
+      "input": {
+        "font_family_headings": "Times-Roman",
+        "font_family_body": "Helvetica",
+        "h1": "not-a-hex-color",
+        "h2": "#111111",
+        "h3": "#222222",
+        "text": "#333333",
+        "quote_text": "#444444",
+        "table_header_text": "#FFFFFF"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "actual": {
+        "exception": "ValueError",
+        "message": "invalid literal for int() with base 10: 'not-a-hex-color'"
+      },
+      "passed": true
+    },
+    {
+      "case": "non_subscriptable_theme_none",
+      "partition": "explicitly_unsupported",
+      "precondition_source_lines": "line 90/99 (theme subscript/membership)",
+      "input": null,
+      "expected": {
+        "exception": "TypeError"
+      },
+      "actual": {
+        "exception": "TypeError",
+        "message": "argument of type 'NoneType' is not iterable"
+      },
+      "passed": true
+    }
+  ]
+}
