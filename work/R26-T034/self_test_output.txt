@@ -1,0 +1,68 @@
+test_empty_interactive_input_exits_zero (utilities.multithreaded_scraper.test_main_invariants.LiteralExamples.test_empty_interactive_input_exits_zero) ... ok
+test_interactive_input_splits_in_order (utilities.multithreaded_scraper.test_main_invariants.LiteralExamples.test_interactive_input_splits_in_order) ... ok
+test_ordinary_input (utilities.multithreaded_scraper.test_main_invariants.LiteralExamples.test_ordinary_input) ... FAIL
+test_smallest_valid_input (utilities.multithreaded_scraper.test_main_invariants.LiteralExamples.test_smallest_valid_input) ... FAIL
+test_invariants_over_100_seeded_cases (utilities.multithreaded_scraper.test_main_invariants.PropertyChecks.test_invariants_over_100_seeded_cases) ... FAIL
+
+======================================================================
+FAIL: test_ordinary_input (utilities.multithreaded_scraper.test_main_invariants.LiteralExamples.test_ordinary_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmpykwzelfu/copy/utilities/multithreaded_scraper/test_main_invariants.py", line 93, in test_ordinary_input
+    self.assertEqual([c[0] for c in st["calls"]], ["csv"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['json'] != ['csv']
+
+First differing element 0:
+'json'
+'csv'
+
+- ['json']
++ ['csv']
+
+======================================================================
+FAIL: test_smallest_valid_input (utilities.multithreaded_scraper.test_main_invariants.LiteralExamples.test_smallest_valid_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmpykwzelfu/copy/utilities/multithreaded_scraper/test_main_invariants.py", line 79, in test_smallest_valid_input
+    self.assertEqual((kind, path), ("json", "scraped_output.json"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('csv', 'scraped_output.json') != ('json', 'scraped_output.json')
+
+First differing element 0:
+'csv'
+'json'
+
+- ('csv', 'scraped_output.json')
+?   ^ ^
+
++ ('json', 'scraped_output.json')
+?   ^ ^^
+
+
+======================================================================
+FAIL: test_invariants_over_100_seeded_cases (utilities.multithreaded_scraper.test_main_invariants.PropertyChecks.test_invariants_over_100_seeded_cases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmpykwzelfu/copy/utilities/multithreaded_scraper/test_main_invariants.py", line 137, in test_invariants_over_100_seeded_cases
+    self.assertEqual((kind, path), (expected_kind, out), msg)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('json', 'out0.csv') != ('csv', 'out0.csv')
+
+First differing element 0:
+'json'
+'csv'
+
+- ('json', 'out0.csv')
+?   ^ ^^
+
++ ('csv', 'out0.csv')
+?   ^ ^
+ : case 0: argv=['http://site1.test/p4', '-w', '1', '-d', '0', '-o', 'out0.csv', '--format', 'csv', '--delay', '0.0']
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=3)
+
+self-test: broken copy exit=1, tests=5
