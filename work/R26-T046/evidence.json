@@ -1,0 +1,59 @@
+{
+  "task_id": "R26-T046",
+  "target": "games/Rolling-Dice/Rolling-Dice.py::main",
+  "extracted_responsibility": "Extracted two-dice emoji lookup and roll total formatting into `DICE_EMOJI` and `format_roll_summary(first_die, second_die)` without changing side effects, random calls, globals, or output.",
+  "preconditions": {
+    "main_signature": "games/Rolling-Dice/Rolling-Dice.py:L21 (`def main():` takes no args, returns None)",
+    "dice_emoji_anchor": "games/Rolling-Dice/Rolling-Dice.py:L3-L10 (`DICE_EMOJI = {1: '\u2680', 2: '\u2681', 3: '\u2682', 4: '\u2683', 5: '\u2684', 6: '\u2685'}`; aliased to `dice_emoji` at L26)",
+    "input_prompt": "games/Rolling-Dice/Rolling-Dice.py:L29 (`choice = input(\"\ud83c\udfb2 Roll the dice? (y/n): \").lower()`)",
+    "roll_random_source": "games/Rolling-Dice/Rolling-Dice.py:L32-L33 (`random.randint(1, 6)`)",
+    "quit_branch": "games/Rolling-Dice/Rolling-Dice.py:L37-L39 (`elif choice == \"n\": ... break`)"
+  },
+  "checks": [
+    {
+      "name": "smallest_valid_input",
+      "inputs": [
+        "n"
+      ],
+      "expected_output": "\ud83c\udfb2 Dice Rolling Game! \ud83c\udfb2\nRoll two dice and see what you get!\n\n\n\ud83d\udc4b Thanks for playing! See you next time!\n\n",
+      "actual_output": "\ud83c\udfb2 Dice Rolling Game! \ud83c\udfb2\nRoll two dice and see what you get!\n\n\n\ud83d\udc4b Thanks for playing! See you next time!\n\n",
+      "passed": true
+    },
+    {
+      "name": "ordinary_input",
+      "inputs": {
+        "prompts": [
+          "Y",
+          "N"
+        ],
+        "random_randint": [
+          1,
+          6
+        ]
+      },
+      "expected_output": "\ud83c\udfb2 Dice Rolling Game! \ud83c\udfb2\nRoll two dice and see what you get!\n\n\n\ud83c\udfb2 Rolling...\nDice 1: 1 \u2680\nDice 2: 6 \u2685\n\ud83d\udcca Total: 7\n\n\n\ud83d\udc4b Thanks for playing! See you next time!\n\n",
+      "actual_output": "\ud83c\udfb2 Dice Rolling Game! \ud83c\udfb2\nRoll two dice and see what you get!\n\n\n\ud83c\udfb2 Rolling...\nDice 1: 1 \u2680\nDice 2: 6 \u2685\n\ud83d\udcca Total: 7\n\n\n\ud83d\udc4b Thanks for playing! See you next time!\n\n",
+      "passed": true
+    },
+    {
+      "name": "format_roll_summary",
+      "inputs": {
+        "first_die": 2,
+        "second_die": 5
+      },
+      "expected_output": "Dice 1: 2 \u2681\nDice 2: 5 \u2684\n\ud83d\udcca Total: 7\n",
+      "actual_output": "Dice 1: 2 \u2681\nDice 2: 5 \u2684\n\ud83d\udcca Total: 7\n",
+      "passed": true
+    }
+  ],
+  "native_check": {
+    "command": "/Users/navyakapoor13/Downloads/S&Ai/python-mini-project/.venv/bin/python -m pytest tests/test_rolling_dice.py -v",
+    "returncode": 0,
+    "passed_count": 4,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Users/navyakapoor13/Downloads/S&Ai/python-mini-project/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/navyakapoor13/Downloads/S&Ai/python-mini-project\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_rolling_dice.py::test_main_smallest_valid_input_quit PASSED   [ 25%]\ntests/test_rolling_dice.py::test_main_ordinary_input_roll_then_quit PASSED [ 50%]\ntests/test_rolling_dice.py::test_main_invalid_choice_then_roll_then_quit PASSED [ 75%]\ntests/test_rolling_dice.py::test_format_roll_summary_matches_dice_emoji_contract PASSED [100%]\n\n============================== 4 passed in 0.02s ==============================="
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "pytest": "pytest 9.2.0"
+  }
+}
