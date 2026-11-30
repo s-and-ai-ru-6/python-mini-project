@@ -1,0 +1,27 @@
+command: /Users/sahilsewani/python-mini-project/.venv/bin/python3 -m unittest discover -v -s utilities/Roman-Numerals -p test_*.py
+python: 3.15.2 (macOS-27.2.1-arm64-arm-64bit-Mach-O)
+tests run: 17
+exit code: 0
+
+test_end_of_input_exits_cleanly (test_main.RomanCli.test_end_of_input_exits_cleanly) ... ok
+test_huge_digit_string_is_rejected_not_crashed (test_main.RomanCli.test_huge_digit_string_is_rejected_not_crashed) ... ok
+test_session_with_good_and_bad_input (test_main.RomanCli.test_session_with_good_and_bad_input) ... ok
+test_uppercase_q_quits (test_main.RomanCli.test_uppercase_q_quits) ... ok
+test_convert_many_returns_new_list (test_main.RomanCore.test_convert_many_returns_new_list) ... ok
+test_every_value_is_canonical_and_round_trips (test_main.RomanCore.test_every_value_is_canonical_and_round_trips) ... ok
+test_failure_leaves_caller_data_intact (test_main.RomanCore.test_failure_leaves_caller_data_intact) ... ok
+test_failures_leave_files_intact (test_main.RomanCore.test_failures_leave_files_intact) ... ok
+test_failures_leave_module_state_intact (test_main.RomanCore.test_failures_leave_module_state_intact) ... ok
+test_import_has_no_side_effects (test_main.RomanCore.test_import_has_no_side_effects) ... ok
+test_literal_examples (test_main.RomanCore.test_literal_examples) ... ok
+test_wrong_types_rejected (test_main.RomanCore.test_wrong_types_rejected) ... ok
+test_zero_and_out_of_range_rejected_with_actionable_message (test_main.RomanCore.test_zero_and_out_of_range_rejected_with_actionable_message) ... ok
+test_documented_error_messages_are_the_real_ones (test_readme.ReadmeMatchesCode.test_documented_error_messages_are_the_real_ones) ... ok
+test_example_table_matches_to_roman (test_readme.ReadmeMatchesCode.test_example_table_matches_to_roman) ... ok
+test_run_command_limits_and_test_command_documented (test_readme.ReadmeMatchesCode.test_run_command_limits_and_test_command_documented) ... ok
+test_sample_session_matches_real_cli_output (test_readme.ReadmeMatchesCode.test_sample_session_matches_real_cli_output) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.008s
+
+OK

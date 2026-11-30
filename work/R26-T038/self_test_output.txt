@@ -1,0 +1,125 @@
+test_end_of_input_exits_cleanly (test_main.RomanCli.test_end_of_input_exits_cleanly) ... ok
+test_huge_digit_string_is_rejected_not_crashed (test_main.RomanCli.test_huge_digit_string_is_rejected_not_crashed) ... ok
+test_session_with_good_and_bad_input (test_main.RomanCli.test_session_with_good_and_bad_input) ... FAIL
+test_uppercase_q_quits (test_main.RomanCli.test_uppercase_q_quits) ... ok
+test_convert_many_returns_new_list (test_main.RomanCore.test_convert_many_returns_new_list) ... ok
+test_every_value_is_canonical_and_round_trips (test_main.RomanCore.test_every_value_is_canonical_and_round_trips) ... ok
+test_failure_leaves_caller_data_intact (test_main.RomanCore.test_failure_leaves_caller_data_intact) ... FAIL
+test_failures_leave_files_intact (test_main.RomanCore.test_failures_leave_files_intact) ... FAIL
+test_failures_leave_module_state_intact (test_main.RomanCore.test_failures_leave_module_state_intact) ... FAIL
+test_import_has_no_side_effects (test_main.RomanCore.test_import_has_no_side_effects) ... ok
+test_literal_examples (test_main.RomanCore.test_literal_examples) ... ok
+test_wrong_types_rejected (test_main.RomanCore.test_wrong_types_rejected) ... ok
+test_zero_and_out_of_range_rejected_with_actionable_message (test_main.RomanCore.test_zero_and_out_of_range_rejected_with_actionable_message) ... 
+  test_zero_and_out_of_range_rejected_with_actionable_message (test_main.RomanCore.test_zero_and_out_of_range_rejected_with_actionable_message) (n=0) ... FAIL
+test_documented_error_messages_are_the_real_ones (test_readme.ReadmeMatchesCode.test_documented_error_messages_are_the_real_ones) ... FAIL
+test_example_table_matches_to_roman (test_readme.ReadmeMatchesCode.test_example_table_matches_to_roman) ... ok
+test_run_command_limits_and_test_command_documented (test_readme.ReadmeMatchesCode.test_run_command_limits_and_test_command_documented) ... ok
+test_sample_session_matches_real_cli_output (test_readme.ReadmeMatchesCode.test_sample_session_matches_real_cli_output) ... FAIL
+
+======================================================================
+FAIL: test_session_with_good_and_bad_input (test_main.RomanCli.test_session_with_good_and_bad_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmpduao18yq/copy/utilities/Roman-Numerals/test_main.py", line 179, in test_session_with_good_and_bad_input
+    self.assertEqual(results, [
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+        "✅ 1994 = MCMXCIV",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        "❌ " + NOT_A_NUMBER.format("'3.5'"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+AssertionError: Lists differ: ['✅ 1994 = MCMXCIV', '✅ 0 = ', "❌ 'abc' is not a whole number: [371 chars]it."] != ['✅ 1994 = MCMXCIV', '❌ Cannot convert 0 to a Roman numeral: us[438 chars]it."]
+
+First differing element 1:
+'✅ 0 = '
+'❌ Cannot convert 0 to a Roman numeral: use a whole number from 1 to 3999.'
+
+  ['✅ 1994 = MCMXCIV',
+-  '✅ 0 = ',
++  '❌ Cannot convert 0 to a Roman numeral: use a whole number from 1 to 3999.',
+   "❌ 'abc' is not a whole number: type digits such as 1994, or q to quit.",
+   '❌ Nothing entered: type a whole number from 1 to 3999, or q to quit.',
+   '❌ Cannot convert 4000 to a Roman numeral: use a whole number from 1 to 3999.',
+   '✅ 58 = LVIII',
+   '✅ 42 = XLII',
+   '❌ Cannot convert -5 to a Roman numeral: use a whole number from 1 to 3999.',
+   "❌ '3.5' is not a whole number: type digits such as 1994, or q to quit."]
+
+======================================================================
+FAIL: test_failure_leaves_caller_data_intact (test_main.RomanCore.test_failure_leaves_caller_data_intact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmpduao18yq/copy/utilities/Roman-Numerals/test_main.py", line 122, in test_failure_leaves_caller_data_intact
+    with self.assertRaises(self.mod.RomanNumeralError) as cm:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RomanNumeralError not raised
+
+======================================================================
+FAIL: test_failures_leave_files_intact (test_main.RomanCore.test_failures_leave_files_intact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmpduao18yq/copy/utilities/Roman-Numerals/test_main.py", line 148, in test_failures_leave_files_intact
+    with self.assertRaises(self.mod.RomanNumeralError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RomanNumeralError not raised
+
+======================================================================
+FAIL: test_failures_leave_module_state_intact (test_main.RomanCore.test_failures_leave_module_state_intact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmpduao18yq/copy/utilities/Roman-Numerals/test_main.py", line 135, in test_failures_leave_module_state_intact
+    with self.assertRaises(self.mod.RomanNumeralError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RomanNumeralError not raised
+
+======================================================================
+FAIL: test_zero_and_out_of_range_rejected_with_actionable_message (test_main.RomanCore.test_zero_and_out_of_range_rejected_with_actionable_message) (n=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmpduao18yq/copy/utilities/Roman-Numerals/test_main.py", line 89, in test_zero_and_out_of_range_rejected_with_actionable_message
+    with self.assertRaises(self.mod.RomanNumeralError) as cm:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RomanNumeralError not raised
+
+======================================================================
+FAIL: test_documented_error_messages_are_the_real_ones (test_readme.ReadmeMatchesCode.test_documented_error_messages_are_the_real_ones)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmpduao18yq/copy/utilities/Roman-Numerals/test_readme.py", line 46, in test_documented_error_messages_are_the_real_ones
+    with self.assertRaises(self.mod.RomanNumeralError) as cm:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RomanNumeralError not raised
+
+======================================================================
+FAIL: test_sample_session_matches_real_cli_output (test_readme.ReadmeMatchesCode.test_sample_session_matches_real_cli_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmpduao18yq/copy/utilities/Roman-Numerals/test_readme.py", line 57, in test_sample_session_matches_real_cli_output
+    self.assertEqual(shown, [ln for ln in lines if ln])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['===[228 chars]I', '❌ Cannot convert 0 to a Roman numeral: us[159 chars]ye!'] != ['===[228 chars]I', '✅ 0 = ', "❌ 'abc' is not a whole number: [92 chars]ye!']
+
+First differing element 6:
+'❌ Cannot convert 0 to a Roman numeral: use a whole number from 1 to 3999.'
+'✅ 0 = '
+
+  ['==================================================',
+   '🔢 Roman Numeral Converter 🔢',
+   '==================================================',
+   'Convert whole numbers from 1 to 3999 into Roman numerals.',
+   '✅ 1994 = MCMXCIV',
+   '✅ 58 = LVIII',
+-  '❌ Cannot convert 0 to a Roman numeral: use a whole number from 1 to 3999.',
++  '✅ 0 = ',
+   "❌ 'abc' is not a whole number: type digits such as 1994, or q to quit.",
+   '👋 Thanks for using Roman Numeral Converter! Goodbye!']
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.047s
+
+FAILED (failures=7)
+
+self-test: broken copy exit=1, tests=17
