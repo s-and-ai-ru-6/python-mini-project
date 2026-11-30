@@ -1,0 +1,145 @@
+{
+  "task": "R26-T029",
+  "module": "math/Fibonacci-Series/Fibonacci-Series.py",
+  "function": "generate_fibonacci",
+  "input_size_variable": "n = term_count",
+  "complexity_statement": "Worst-case operation count is O(n) additions and list appends (exact count: max(0, n - 2)). Because Python arbitrary-precision integers grow linearly in bit-length with n, worst-case bit-level time complexity is O(n^2) for large n, whereas small-n wall-clock timings reflect both loop overhead and big-int growth.",
+  "pytest": {
+    "command": "/Users/shauryaveersinghrohta/Documents/SNAI_Tasks/python-mini-project/.venv/bin/python -m pytest -c /Users/shauryaveersinghrohta/Documents/SNAI_Tasks/python-mini-project/pyproject.toml /Users/shauryaveersinghrohta/Documents/SNAI_Tasks/python-mini-project/tests/test_fibonacci_series.py -v --tb=short",
+    "returncode": 0,
+    "passed_count": 3
+  },
+  "tool_versions": {
+    "python": "3.14.3",
+    "pytest": "pytest 9.2.0"
+  },
+  "fixtures": [
+    {
+      "term_count": 0,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "term_count": 1,
+      "expected": [
+        1
+      ],
+      "actual": [
+        1
+      ],
+      "passed": true
+    },
+    {
+      "term_count": 2,
+      "expected": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "term_count": 5,
+      "expected": [
+        1,
+        1,
+        2,
+        3,
+        5
+      ],
+      "actual": [
+        1,
+        1,
+        2,
+        3,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "term_count": 10,
+      "expected": [
+        1,
+        1,
+        2,
+        3,
+        5,
+        8,
+        13,
+        21,
+        34,
+        55
+      ],
+      "actual": [
+        1,
+        1,
+        2,
+        3,
+        5,
+        8,
+        13,
+        21,
+        34,
+        55
+      ],
+      "passed": true
+    }
+  ],
+  "scaling": [
+    {
+      "input_size_n": 500,
+      "repetitions": 5,
+      "operation_count_additions": 498,
+      "timings_ns": [
+        25875,
+        23417,
+        24833,
+        21625,
+        24375
+      ],
+      "median_ns": 24375,
+      "min_ns": 21625,
+      "max_ns": 25875,
+      "range_ns": 4250,
+      "correctness_passed": true
+    },
+    {
+      "input_size_n": 2000,
+      "repetitions": 5,
+      "operation_count_additions": 1998,
+      "timings_ns": [
+        124542,
+        116958,
+        132125,
+        116917,
+        115375
+      ],
+      "median_ns": 116958,
+      "min_ns": 115375,
+      "max_ns": 132125,
+      "range_ns": 16750,
+      "correctness_passed": true
+    },
+    {
+      "input_size_n": 8000,
+      "repetitions": 5,
+      "operation_count_additions": 7998,
+      "timings_ns": [
+        983000,
+        984375,
+        1015375,
+        1014000,
+        1007791
+      ],
+      "median_ns": 1007791,
+      "min_ns": 983000,
+      "max_ns": 1015375,
+      "range_ns": 32375,
+      "correctness_passed": true
+    }
+  ]
+}
