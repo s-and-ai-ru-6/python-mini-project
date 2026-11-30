@@ -2,6 +2,30 @@ import os
 import time
 
 def clear_screen():
+    """Clear terminal screen according to the host platform.
+
+    Decisive state transition:
+    Evaluates `os.name == 'nt'`. If True, delegates to Windows shell command
+    `cls`; otherwise delegates to POSIX terminal control command `clear` via `os.system()`.
+
+    Worked Example:
+        Input: No arguments `()`
+        Intermediate State:
+            - `os.name`: evaluated ('posix' on Unix/macOS, 'nt' on Windows)
+            - Command selected: `'clear'` (POSIX) or `'cls'` (NT)
+            - Shell invocation: `os.system(command)` called
+        Final Result:
+            - Terminal screen cleared
+            - Return value: None
+
+    Executable doctest:
+        >>> import os
+        >>> from unittest.mock import patch
+        >>> with patch('os.system') as mock_sys:
+        ...     clear_screen()
+        ...     expected = 'cls' if os.name == 'nt' else 'clear'
+        ...     mock_sys.assert_called_once_with(expected)
+    """
     os.system('cls' if os.name == 'nt' else 'clear')
 
 def print_grid(grid):
