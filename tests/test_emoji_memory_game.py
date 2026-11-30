@@ -23,6 +23,7 @@ validate_input = emoji_module.validate_input
 is_timeout = emoji_module.is_timeout
 update_streak = emoji_module.update_streak
 calculate_score = emoji_module.calculate_score
+is_browser = emoji_module.is_browser
 
 
 class TestGetTimeLimit(unittest.TestCase):
@@ -147,6 +148,33 @@ class TestTimerEdgeCasesWithMockedTime(unittest.TestCase):
         end = emoji_module.time.time()
         elapsed = end - start
         self.assertTrue(is_timeout(elapsed, time_limit=5))
+
+
+class TestIsBrowser(unittest.TestCase):
+    """Regression tests protecting is_browser against platform-detection mutations."""
+
+    def test_preconditions_and_data_anchors(self):
+        """Verify source line anchors: EMOJIS (line 9) and DIFFICULTY_TIME_LIMITS (line 12)."""
+        self.assertIsInstance(emoji_module.EMOJIS, list)
+        self.assertEqual(len(emoji_module.EMOJIS), 8)
+        self.assertIn("🍎", emoji_module.EMOJIS)
+        self.assertIn("1", emoji_module.DIFFICULTY_TIME_LIMITS)
+        self.assertEqual(emoji_module.DIFFICULTY_TIME_LIMITS["1"], 5)
+
+    def test_smallest_valid_input_ambient_platform(self):
+        """Smallest valid input: zero args in standard non-browser OS returns False."""
+        with patch.object(emoji_module.sys, "platform", "darwin"):
+            self.assertIs(is_browser(), False)
+
+    def test_ordinary_input_emscripten_browser_platform(self):
+        """Ordinary input: browser platform ('emscripten') returns True."""
+        with patch.object(emoji_module.sys, "platform", "emscripten"):
+            self.assertIs(is_browser(), True)
+
+    def test_ordinary_input_standard_linux_platform(self):
+        """Ordinary input: desktop/server linux platform returns False."""
+        with patch.object(emoji_module.sys, "platform", "linux"):
+            self.assertIs(is_browser(), False)
 
 
 if __name__ == "__main__":

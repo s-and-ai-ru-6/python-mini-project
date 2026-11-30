@@ -1,0 +1,56 @@
+{
+  "task": "R26-T060",
+  "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 work/R26-T060/check.py",
+  "test_count": 34,
+  "tool_versions": {
+    "python": "3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "platform": "darwin"
+  },
+  "checks": [
+    {
+      "name": "preconditions_anchor",
+      "anchors": {
+        "source_line_9": "EMOJIS = [\"\ud83c\udf4e\", \"\ud83d\ude97\", \"\u26bd\", \"\ud83d\udc0d\", \"\ud83c\udfa7\", \"\ud83d\udd25\", \"\ud83c\udf08\", \"\ud83d\ude80\"]",
+        "source_line_12": "DIFFICULTY_TIME_LIMITS = {\"1\": 5, \"2\": 4, \"3\": 2}"
+      },
+      "passed": true
+    },
+    {
+      "name": "smallest_valid_input_darwin",
+      "platform": "darwin",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_emscripten",
+      "platform": "emscripten",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_linux",
+      "platform": "linux",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "mutation_resistance_check",
+      "mutant_tested": "return sys.platform == 'wasi'",
+      "controlled_platform": "emscripten",
+      "original_result": true,
+      "mutant_result": false,
+      "mutant_caught": true,
+      "failure_reason": "Assertion failed: mutant returned False, expected True",
+      "passed": true
+    }
+  ],
+  "mutation_proof": {
+    "mutant_description": "Mistaken platform identifier 'wasi' instead of 'emscripten'",
+    "mutant_detected": true,
+    "semantic_failure": "Assertion failed: mutant returned False, expected True"
+  },
+  "status": "PASSED"
+}
