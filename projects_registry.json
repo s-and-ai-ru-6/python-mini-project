@@ -909,6 +909,22 @@
     "path": "utilities/N-Queens/N-Queens.py"
   },
   {
+    "name": "Unit Converter",
+    "emoji": "📏",
+    "category": "utilities",
+    "difficulty": "beginner",
+    "description": "Convert between Celsius/Fahrenheit and kilometres/miles with named units.",
+    "keywords": [
+      "unit",
+      "converter",
+      "celsius",
+      "fahrenheit",
+      "kilometre",
+      "mile"
+    ],
+    "path": "utilities/Unit-Converter/main.py"
+  },
+  {
     "name": "Mathematical Expression Parser",
     "emoji": "🧮",
     "category": "math",
