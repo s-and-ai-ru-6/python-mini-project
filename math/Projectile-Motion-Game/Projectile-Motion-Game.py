@@ -15,6 +15,50 @@ GRAVITY = 9.81
 
 
 def main():
+    """Run the interactive projectile motion menu, simulation, and animation.
+
+    Decisive state transition:
+        Once validated inputs ``speed >= 1`` (m/s) and ``1 <= angle <= 89`` (deg)
+        are read, ``main`` converts ``angle`` to ``angle_rad = math.radians(angle)``
+        and transitions into trajectory state under ``GRAVITY = 9.81``:
+        ``flight_time = 2 * speed * sin(angle_rad) / GRAVITY``,
+        ``max_height = speed**2 * sin(angle_rad)**2 / (2 * GRAVITY)``, and
+        ``horizontal_range = speed**2 * sin(2 * angle_rad) / GRAVITY``.
+        It then samples 350 points over ``[0, flight_time]`` (clamping
+        ``y = np.maximum(y, 0)`` at ground level) before returning to the menu.
+
+    Worked example (``speed = 20`` m/s, ``angle = 45`` deg -> ``angle_rad = pi/4``):
+        Intermediate values: ``TOF = 2.8832... s``, ``Hmax = 10.1937... m``,
+        ``Range = 40.7747... m``.
+
+        >>> from unittest.mock import patch
+        >>> inputs = iter(["1", "20", "45", "2"])
+        >>> with (
+        ...     patch("builtins.input", lambda *_: next(inputs)),
+        ...     patch("time.sleep", return_value=None),
+        ...     patch("matplotlib.pyplot.show", return_value=None),
+        ... ):
+        ...     main()  # doctest: +NORMALIZE_WHITESPACE
+        ==========================================================
+        🚀 WELCOME TO PROJECTILE MOTION CALCULATOR 🚀
+        ==========================================================
+        Compute Time of Flight (TOF), Max Height (Hmax), and Range with animation.
+        ==========================================================
+        Choose an option:
+        1️⃣  Calculate Projectile Motion
+        2️⃣  Exit
+        ⏳ Simulating trajectory...
+        📊 Results
+        💠 Time of Flight (TOF) : 2.88 s
+        💠 Max Height (Hmax)    : 10.19 m
+        💠 Horizontal Range     : 40.77 m
+        🖥️  Opening animation window... Close it to return to menu.
+        ==========================================================
+        Choose an option:
+        1️⃣  Calculate Projectile Motion
+        2️⃣  Exit
+        👋 Exiting... See you next launch!
+    """
     print("=" * 58)
     print("🚀 WELCOME TO PROJECTILE MOTION CALCULATOR 🚀")
     print("=" * 58)

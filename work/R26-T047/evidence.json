@@ -1,0 +1,56 @@
+{
+  "task_id": "R26-T047",
+  "target": "math/Projectile-Motion-Game/Projectile-Motion-Game.py::main",
+  "preconditions": {
+    "gravity_constant": "math/Projectile-Motion-Game/Projectile-Motion-Game.py:L14 (`GRAVITY = 9.81`)",
+    "main_signature": "math/Projectile-Motion-Game/Projectile-Motion-Game.py:L17 (`def main():`)",
+    "exit_choice": "math/Projectile-Motion-Game/Projectile-Motion-Game.py (menu choice `'2'` breaks loop)",
+    "speed_bound": "math/Projectile-Motion-Game/Projectile-Motion-Game.py (`speed >= 1`)",
+    "angle_bounds": "math/Projectile-Motion-Game/Projectile-Motion-Game.py (`1 <= angle <= 89`)"
+  },
+  "checks": [
+    {
+      "name": "smallest_valid_input",
+      "inputs": [
+        "2"
+      ],
+      "expected_output": "==========================================================\n\ud83d\ude80 WELCOME TO PROJECTILE MOTION CALCULATOR \ud83d\ude80\n==========================================================\nCompute Time of Flight (TOF), Max Height (Hmax), and Range with animation.\n\n==========================================================\nChoose an option:\n1\ufe0f\u20e3  Calculate Projectile Motion\n2\ufe0f\u20e3  Exit\n\n\ud83d\udc4b Exiting... See you next launch!\n\n",
+      "actual_output": "==========================================================\n\ud83d\ude80 WELCOME TO PROJECTILE MOTION CALCULATOR \ud83d\ude80\n==========================================================\nCompute Time of Flight (TOF), Max Height (Hmax), and Range with animation.\n\n==========================================================\nChoose an option:\n1\ufe0f\u20e3  Calculate Projectile Motion\n2\ufe0f\u20e3  Exit\n\n\ud83d\udc4b Exiting... See you next launch!\n\n",
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_speed_20_angle_45",
+      "inputs": [
+        "1",
+        "20",
+        "45",
+        "2"
+      ],
+      "expected_intermediate": {
+        "angle_rad": 0.7853981633974483,
+        "flight_time_s": "2.88",
+        "max_height_m": "10.19",
+        "horizontal_range_m": "40.77"
+      },
+      "expected_output": "==========================================================\n\ud83d\ude80 WELCOME TO PROJECTILE MOTION CALCULATOR \ud83d\ude80\n==========================================================\nCompute Time of Flight (TOF), Max Height (Hmax), and Range with animation.\n\n==========================================================\nChoose an option:\n1\ufe0f\u20e3  Calculate Projectile Motion\n2\ufe0f\u20e3  Exit\n\n\u23f3 Simulating trajectory...\n\n\ud83d\udcca Results\n\ud83d\udca0 Time of Flight (TOF) : 2.88 s\n\ud83d\udca0 Max Height (Hmax)    : 10.19 m\n\ud83d\udca0 Horizontal Range     : 40.77 m\n\n\ud83d\udda5\ufe0f  Opening animation window... Close it to return to menu.\n==========================================================\nChoose an option:\n1\ufe0f\u20e3  Calculate Projectile Motion\n2\ufe0f\u20e3  Exit\n\n\ud83d\udc4b Exiting... See you next launch!\n\n",
+      "actual_output": "==========================================================\n\ud83d\ude80 WELCOME TO PROJECTILE MOTION CALCULATOR \ud83d\ude80\n==========================================================\nCompute Time of Flight (TOF), Max Height (Hmax), and Range with animation.\n\n==========================================================\nChoose an option:\n1\ufe0f\u20e3  Calculate Projectile Motion\n2\ufe0f\u20e3  Exit\n\n\u23f3 Simulating trajectory...\n\n\ud83d\udcca Results\n\ud83d\udca0 Time of Flight (TOF) : 2.88 s\n\ud83d\udca0 Max Height (Hmax)    : 10.19 m\n\ud83d\udca0 Horizontal Range     : 40.77 m\n\n\ud83d\udda5\ufe0f  Opening animation window... Close it to return to menu.\n==========================================================\nChoose an option:\n1\ufe0f\u20e3  Calculate Projectile Motion\n2\ufe0f\u20e3  Exit\n\n\ud83d\udc4b Exiting... See you next launch!\n\n",
+      "passed": true
+    },
+    {
+      "name": "doctest_worked_example",
+      "attempted": 3,
+      "failed": 0,
+      "passed": true
+    }
+  ],
+  "native_check": {
+    "command": "/Users/navyakapoor13/Downloads/S&Ai/python-mini-project/.venv/bin/python -m pytest tests/test_projectile_motion.py -v",
+    "returncode": 0,
+    "passed_count": 4,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Users/navyakapoor13/Downloads/S&Ai/python-mini-project/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/navyakapoor13/Downloads/S&Ai/python-mini-project\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_projectile_motion.py::test_main_smallest_valid_input_exit PASSED [ 25%]\ntests/test_projectile_motion.py::test_main_ordinary_input_speed_20_angle_45 PASSED [ 50%]\ntests/test_projectile_motion.py::test_main_smallest_valid_launch_parameters PASSED [ 75%]\ntests/test_projectile_motion.py::test_main_docstring_worked_example_executes PASSED [100%]\n\n=============================== warnings summary ===============================\ntests/test_projectile_motion.py::test_main_smallest_valid_launch_parameters\ntests/test_projectile_motion.py::test_main_docstring_worked_example_executes\n  /Users/navyakapoor13/Downloads/S&Ai/python-mini-project/.venv/lib/python3.14/site-packages/matplotlib/animation.py:920: UserWarning: Animation was deleted without rendering anything. This is most likely not intended. To prevent deletion, assign the Animation to a variable, e.g. `anim`, that exists until you output the Animation using `plt.show()` or `anim.save()`.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 4 passed, 2 warnings in 0.32s ========================="
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "pytest": "pytest 9.2.0"
+  }
+}
