@@ -20,6 +20,19 @@ _UNARY_OPS = {ast.UAdd: operator.pos, ast.USub: operator.neg}
 _MAX_INT_EXPONENT = 10_000
 
 
+def _numpy_elementwise_names():
+    """Return numpy's elementwise functions plus the constants pi and e.
+
+    Preferred over the math versions so sin(x) works on arrays. Only ufuncs and
+    the constants pi/e are exposed: they are pure math and cannot touch the
+    filesystem (unlike e.g. numpy.save).
+    """
+    names = {key: value for key, value in vars(np).items() if isinstance(value, np.ufunc)}
+    names["pi"] = np.pi
+    names["e"] = np.e
+    return names
+
+
 def _build_namespace(x_val=None):
     """Return the names an expression may use (math functions/constants, and x)."""
     names = {k: v for k, v in vars(math).items() if not k.startswith("_")}
@@ -27,14 +40,7 @@ def _build_namespace(x_val=None):
     names["round"] = round
     if x_val is not None:
         names["x"] = x_val
-        # Prefer numpy's elementwise versions so sin(x) works on arrays.
-        # Only ufuncs and the constants pi/e are exposed: they are pure math
-        # and cannot touch the filesystem (unlike e.g. numpy.save).
-        for key, value in vars(np).items():
-            if isinstance(value, np.ufunc):
-                names[key] = value
-        names["pi"] = np.pi
-        names["e"] = np.e
+        names.update(_numpy_elementwise_names())
     return names
 
 
