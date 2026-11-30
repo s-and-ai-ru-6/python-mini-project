@@ -1,0 +1,75 @@
+{
+  "task": "R26-T030",
+  "module": "utilities/Unit-Converter/main.py",
+  "unittest": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m unittest discover -s utilities/Unit-Converter -p test_*.py",
+    "returncode": 0,
+    "test_count": 6
+  },
+  "tool_versions": {
+    "python": "3.14.3"
+  },
+  "cases": [
+    {
+      "case": "convert_0_C_to_F",
+      "input": {
+        "value": 0,
+        "from_unit": "C",
+        "to_unit": "F"
+      },
+      "expected": 32.0,
+      "actual": 32.0,
+      "passed": true
+    },
+    {
+      "case": "convert_-40_C_to_F",
+      "input": {
+        "value": -40,
+        "from_unit": "C",
+        "to_unit": "F"
+      },
+      "expected": -40.0,
+      "actual": -40.0,
+      "passed": true
+    },
+    {
+      "case": "convert_1.609344_km_to_mi",
+      "input": {
+        "value": 1.609344,
+        "from_unit": "km",
+        "to_unit": "mi"
+      },
+      "expected": 1.0,
+      "actual": 1.0,
+      "passed": true
+    },
+    {
+      "case": "round_trip_km_mi",
+      "input": {
+        "value": 42.195,
+        "from_unit": "km",
+        "to_unit": "mi"
+      },
+      "expected": 42.195,
+      "actual": 42.195,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "case": "unknown_unit_rejected",
+      "input": {
+        "value": 10,
+        "from_unit": "K",
+        "to_unit": "C"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "actual": {
+        "exception": "ValueError",
+        "message": "Unknown unit 'K'; supported units are C/celsius, F/fahrenheit, km/kilometre, mi/mile."
+      },
+      "passed": true
+    }
+  ]
+}
