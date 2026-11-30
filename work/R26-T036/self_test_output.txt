@@ -1,0 +1,60 @@
+test_100_seeded_cases (test_build_namespace.BuildNamespace.test_100_seeded_cases) ... ok
+test_array_x_same_object_and_unmodified (test_build_namespace.BuildNamespace.test_array_x_same_object_and_unmodified) ... ERROR
+test_fresh_dict_each_call_and_no_shared_state (test_build_namespace.BuildNamespace.test_fresh_dict_each_call_and_no_shared_state) ... ok
+test_only_ufuncs_leak_from_numpy (test_build_namespace.BuildNamespace.test_only_ufuncs_leak_from_numpy) ... ok
+test_ordinary_input_with_x (test_build_namespace.BuildNamespace.test_ordinary_input_with_x) ... ok
+test_public_behaviour_through_evaluate_expression (test_build_namespace.BuildNamespace.test_public_behaviour_through_evaluate_expression) ... ERROR
+test_smallest_input_no_x (test_build_namespace.BuildNamespace.test_smallest_input_no_x) ... ok
+test_x_zero_still_defined (test_build_namespace.BuildNamespace.test_x_zero_still_defined) ... FAIL
+
+======================================================================
+ERROR: test_array_x_same_object_and_unmodified (test_build_namespace.BuildNamespace.test_array_x_same_object_and_unmodified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmptjln3ds5/copy/math/Scientific-Graphing-Calculator/test_build_namespace.py", line 88, in test_array_x_same_object_and_unmodified
+    names = self.mod._build_namespace(arr)
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmptjln3ds5/copy/math/Scientific-Graphing-Calculator/Scientific-Graphing-Calculator.py", line 41, in _build_namespace
+    if x_val:
+       ^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+
+======================================================================
+ERROR: test_public_behaviour_through_evaluate_expression (test_build_namespace.BuildNamespace.test_public_behaviour_through_evaluate_expression)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmptjln3ds5/copy/math/Scientific-Graphing-Calculator/Scientific-Graphing-Calculator.py", line 92, in evaluate_expression
+    return _eval_node(tree, _build_namespace(x_val))
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmptjln3ds5/copy/math/Scientific-Graphing-Calculator/Scientific-Graphing-Calculator.py", line 49, in _eval_node
+    return _eval_node(node.body, names)
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmptjln3ds5/copy/math/Scientific-Graphing-Calculator/Scientific-Graphing-Calculator.py", line 76, in _eval_node
+    return func(*[_eval_node(arg, names) for arg in node.args])
+                  ~~~~~~~~~~^^^^^^^^^^^^
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmptjln3ds5/copy/math/Scientific-Graphing-Calculator/Scientific-Graphing-Calculator.py", line 57, in _eval_node
+    raise ValueError(f"unknown name '{node.id}'")
+ValueError: unknown name 'x'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmptjln3ds5/copy/math/Scientific-Graphing-Calculator/test_build_namespace.py", line 113, in test_public_behaviour_through_evaluate_expression
+    self.assertEqual(ev("sin(x)", 0.0), 0.0)
+                     ~~^^^^^^^^^^^^^^^
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmptjln3ds5/copy/math/Scientific-Graphing-Calculator/Scientific-Graphing-Calculator.py", line 94, in evaluate_expression
+    raise ValueError(f"Invalid expression: {e}") from e
+ValueError: Invalid expression: unknown name 'x'
+
+======================================================================
+FAIL: test_x_zero_still_defined (test_build_namespace.BuildNamespace.test_x_zero_still_defined)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmptjln3ds5/copy/math/Scientific-Graphing-Calculator/test_build_namespace.py", line 82, in test_x_zero_still_defined
+    self.assertIn("x", names)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 'x' not found in {'acos': <built-in function acos>, 'acosh': <built-in function acosh>, 'asin': <built-in function asin>, 'asinh': <built-in function asinh>, 'atan': <built-in function atan>, 'atan2': <built-in function atan2>, 'atanh': <built-in function atanh>, 'cbrt': <built-in function cbrt>, 'ceil': <built-in function ceil>, 'copysign': <built-in function copysign>, 'cos': <built-in function cos>, 'cosh': <built-in function cosh>, 'degrees': <built-in function degrees>, 'dist': <built-in function dist>, 'erf': <built-in function erf>, 'erfc': <built-in function erfc>, 'exp': <built-in function exp>, 'exp2': <built-in function exp2>, 'expm1': <built-in function expm1>, 'fabs': <built-in function fabs>, 'floor': <built-in function floor>, 'fma': <built-in function fma>, 'fmax': <built-in function fmax>, 'fmod': <built-in function fmod>, 'fmin': <built-in function fmin>, 'frexp': <built-in function frexp>, 'fsum': <built-in function fsum>, 'gamma': <built-in function gamma>, 'hypot': <built-in function hypot>, 'isclose': <built-in function isclose>, 'isfinite': <built-in function isfinite>, 'isnormal': <built-in function isnormal>, 'issubnormal': <built-in function issubnormal>, 'isinf': <built-in function isinf>, 'isnan': <built-in function isnan>, 'ldexp': <built-in function ldexp>, 'lgamma': <built-in function lgamma>, 'log': <built-in function log>, 'log1p': <built-in function log1p>, 'log10': <built-in function log10>, 'log2': <built-in function log2>, 'modf': <built-in function modf>, 'pow': <built-in function pow>, 'radians': <built-in function radians>, 'remainder': <built-in function remainder>, 'signbit': <built-in function signbit>, 'sin': <built-in function sin>, 'sinh': <built-in function sinh>, 'sqrt': <built-in function sqrt>, 'tan': <built-in function tan>, 'tanh': <built-in function tanh>, 'sumprod': <built-in function sumprod>, 'trunc': <built-in function trunc>, 'prod': <built-in function prod>, 'nextafter': <built-in function nextafter>, 'ulp': <built-in function ulp>, 'pi': 3.141592653589793, 'e': 2.718281828459045, 'tau': 6.283185307179586, 'inf': inf, 'nan': nan, 'comb': <built-in function comb>, 'factorial': <built-in function factorial>, 'gcd': <built-in function gcd>, 'isqrt': <built-in function isqrt>, 'lcm': <built-in function lcm>, 'perm': <built-in function perm>, 'integer': <module '_math_integer' from '/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/lib-dynload/_math_integer.cpython-315-darwin.so'>, 'abs': <built-in function abs>, 'round': <built-in function round>}
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.122s
+
+FAILED (failures=1, errors=2)
+
+self-test: broken copy exit=1, tests=8
