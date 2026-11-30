@@ -1,0 +1,54 @@
+{
+  "task_id": "R26-T045",
+  "target": "games/Sudoku-Game/Sudoku-Game.py::print_header",
+  "preconditions": {
+    "print_header_signature_and_constants": "games/Sudoku-Game/Sudoku-Game.py:L33-L46 (ANSI constants MAGENTA/BOLD/CYAN/RESET; stream=None defaults to sys.stdout)",
+    "is_valid_3x3_box_origin": "games/Sudoku-Game/Sudoku-Game.py:L90 (`start_r, start_c = 3 * (r // 3), 3 * (c // 3)`)",
+    "solve_empty_cells_list": "games/Sudoku-Game/Sudoku-Game.py:L116 (`empty_cells = []`)"
+  },
+  "external_dependencies": [
+    "sys.stdout (isolated via optional stream: Optional[TextIO] = None)",
+    "Module ANSI constants CYAN/BOLD/MAGENTA/RESET (lines 33-39)"
+  ],
+  "checks": [
+    {
+      "name": "smallest_valid_input_run_1",
+      "input": "print_header() [stream=None]",
+      "expected_return": null,
+      "actual_return": null,
+      "expected_output": "\n\u001b[95m\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u001b[0m\n        \ud83e\udde9  \u001b[1m\u001b[96mSUDOKU GAME & BACKTRACKING SOLVER\u001b[0m  \ud83e\udde9\n\u001b[95m\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u001b[0m\n",
+      "actual_output": "\n\u001b[95m\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u001b[0m\n        \ud83e\udde9  \u001b[1m\u001b[96mSUDOKU GAME & BACKTRACKING SOLVER\u001b[0m  \ud83e\udde9\n\u001b[95m\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u001b[0m\n",
+      "passed": true
+    },
+    {
+      "name": "smallest_valid_input_run_2_fresh_state",
+      "input": "print_header() [fresh module import]",
+      "expected_return": null,
+      "actual_return": null,
+      "expected_output": "\n\u001b[95m\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u001b[0m\n        \ud83e\udde9  \u001b[1m\u001b[96mSUDOKU GAME & BACKTRACKING SOLVER\u001b[0m  \ud83e\udde9\n\u001b[95m\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u001b[0m\n",
+      "actual_output": "\n\u001b[95m\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u001b[0m\n        \ud83e\udde9  \u001b[1m\u001b[96mSUDOKU GAME & BACKTRACKING SOLVER\u001b[0m  \ud83e\udde9\n\u001b[95m\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u001b[0m\n",
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_after_other_runs",
+      "input": "print_header(stream=StringIO()) after other stream + solve_sudoku_backtracking",
+      "expected_return": null,
+      "actual_return": null,
+      "expected_output": "\n\u001b[95m\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u001b[0m\n        \ud83e\udde9  \u001b[1m\u001b[96mSUDOKU GAME & BACKTRACKING SOLVER\u001b[0m  \ud83e\udde9\n\u001b[95m\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u001b[0m\n",
+      "actual_output": "\n\u001b[95m\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u001b[0m\n        \ud83e\udde9  \u001b[1m\u001b[96mSUDOKU GAME & BACKTRACKING SOLVER\u001b[0m  \ud83e\udde9\n\u001b[95m\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u001b[0m\n",
+      "expected_stdout_leak": "",
+      "actual_stdout_leak": "",
+      "passed": true
+    }
+  ],
+  "native_check": {
+    "command": "/Users/navyakapoor13/Downloads/S&Ai/python-mini-project/.venv/bin/python -m pytest tests/test_sudoku_solver.py -v",
+    "returncode": 0,
+    "passed_count": 4,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Users/navyakapoor13/Downloads/S&Ai/python-mini-project/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/navyakapoor13/Downloads/S&Ai/python-mini-project\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_sudoku_solver.py::TestSudokuSolver::test_iterative_sudoku_solver PASSED [ 25%]\ntests/test_sudoku_solver.py::TestSudokuSolver::test_print_header_default_stdout_repeatable PASSED [ 50%]\ntests/test_sudoku_solver.py::TestSudokuSolver::test_print_header_injected_stream_isolated PASSED [ 75%]\ntests/test_sudoku_solver.py::TestSudokuSolver::test_solver_and_box_precondition_isolation PASSED [100%]\n\n============================== 4 passed in 0.03s ==============================="
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "pytest": "pytest 9.2.0"
+  }
+}

@@ -2,7 +2,7 @@ import os
 import sys
 import time
 import random
-from typing import List, Tuple, Optional
+from typing import List, Tuple, Optional, TextIO
 
 # Reconfigure stdout/stderr to use UTF-8 encoding (resolves CP1252/Unicode issues on Windows)
 if sys.stdout.encoding != 'utf-8':
@@ -38,10 +38,12 @@ BOLD = '\033[1m'
 RESET = '\033[0m'
 MAGENTA = '\033[95m'
 
-def print_header():
-    print(f"\n{MAGENTA}══════════════════════════════════════════════════════════{RESET}")
-    print(f"        🧩  {BOLD}{CYAN}SUDOKU GAME & BACKTRACKING SOLVER{RESET}  🧩")
-    print(f"{MAGENTA}══════════════════════════════════════════════════════════{RESET}")
+def print_header(stream: Optional[TextIO] = None) -> None:
+    """Print the Sudoku header banner to `stream` (defaults to `sys.stdout`)."""
+    target = sys.stdout if stream is None else stream
+    print(f"\n{MAGENTA}══════════════════════════════════════════════════════════{RESET}", file=target)
+    print(f"        🧩  {BOLD}{CYAN}SUDOKU GAME & BACKTRACKING SOLVER{RESET}  🧩", file=target)
+    print(f"{MAGENTA}══════════════════════════════════════════════════════════{RESET}", file=target)
 
 def print_board(grid: List[List[int]], initial_grid: Optional[List[List[int]]] = None):
     """
