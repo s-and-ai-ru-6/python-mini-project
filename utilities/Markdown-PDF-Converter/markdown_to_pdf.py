@@ -82,8 +82,30 @@ THEMES = {
 }
 
 
+REQUIRED_STYLE_THEME_KEYS = (
+    "font_family_headings",
+    "font_family_body",
+    "h1",
+    "h2",
+    "h3",
+    "text",
+    "quote_text",
+    "table_header_text",
+)
+
+
 def setup_styles(theme):
-    """Sets up and returns custom ParagraphStyles based on the active theme."""
+    """Set up and return a fresh StyleSheet1 configured from *theme*.
+
+    Requires all keys in REQUIRED_STYLE_THEME_KEYS; does not mutate *theme*.
+    Raises KeyError if a required key is missing, TypeError if *theme* is not
+    subscriptable/iterable, and ValueError if a color value is invalid for
+    reportlab.lib.colors.HexColor.
+    """
+    for key in REQUIRED_STYLE_THEME_KEYS:
+        if key not in theme:
+            raise KeyError(key)
+
     styles = getSampleStyleSheet()
 
     # Modify/Add Heading styles
