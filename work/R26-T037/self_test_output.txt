@@ -1,0 +1,76 @@
+test_documented_example_runs_and_output_matches (test_flames_docstring_example.DocstringExample.test_documented_example_runs_and_output_matches) ... FAIL
+test_documented_removal_order_matches_independent_trace (test_flames_docstring_example.DocstringExample.test_documented_removal_order_matches_independent_trace) ... FAIL
+test_100_seeded_cases_match_independent_count_out (test_flames_main_trace.FlamesMain.test_100_seeded_cases_match_independent_count_out) ... FAIL
+test_degenerate_case_skips_game (test_flames_main_trace.FlamesMain.test_degenerate_case_skips_game) ... ok
+test_invalid_inputs_are_retried (test_flames_main_trace.FlamesMain.test_invalid_inputs_are_retried) ... ok
+test_ordinary_input (test_flames_main_trace.FlamesMain.test_ordinary_input) ... FAIL
+test_same_inputs_give_identical_output (test_flames_main_trace.FlamesMain.test_same_inputs_give_identical_output) ... ok
+test_smallest_valid_input (test_flames_main_trace.FlamesMain.test_smallest_valid_input) ... FAIL
+test_two_rounds_update_session_stats (test_flames_main_trace.FlamesMain.test_two_rounds_update_session_stats) ... FAIL
+
+======================================================================
+FAIL: test_documented_example_runs_and_output_matches (test_flames_docstring_example.DocstringExample.test_documented_example_runs_and_output_matches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmppv3j73np/copy/games/FLAMES-Game/test_flames_docstring_example.py", line 52, in test_documented_example_runs_and_output_matches
+    self.assertTrue(any(line == got for got in remaining), f"missing: {line!r}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing: 'Status: 🤝 FRIENDS 🤝'
+
+======================================================================
+FAIL: test_documented_removal_order_matches_independent_trace (test_flames_docstring_example.DocstringExample.test_documented_removal_order_matches_independent_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmppv3j73np/copy/games/FLAMES-Game/test_flames_docstring_example.py", line 69, in test_documented_removal_order_matches_independent_trace
+    self.assertEqual(mod.result, d[0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'M' != 'F'
+- M
++ F
+
+
+======================================================================
+FAIL: test_100_seeded_cases_match_independent_count_out (test_flames_main_trace.FlamesMain.test_100_seeded_cases_match_independent_count_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmppv3j73np/copy/games/FLAMES-Game/test_flames_main_trace.py", line 143, in test_100_seeded_cases_match_independent_count_out
+    self.assertEqual(mod.result, ref_survivor(count), f"{a!r} {b!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'M' != 'F'
+- M
++ F
+ : 'gdce' 'bffec'
+
+======================================================================
+FAIL: test_ordinary_input (test_flames_main_trace.FlamesMain.test_ordinary_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmppv3j73np/copy/games/FLAMES-Game/test_flames_main_trace.py", line 91, in test_ordinary_input
+    self.assertIn(expected, lines)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'Status: 🤝 FRIENDS 🤝' not found in ['', '==================================================', '🔥 FLAMES GAME - FIND YOUR RELATIONSHIP STATUS! 🔥', '==================================================', '', 'F - Friends 🤝', 'L - Love ❤️', 'A - Affection 😊', 'M - Marriage 💍', 'E - Enemies 😈', 'S - Siblings 🏠', '==================================================', '', 'After removing common letters:', 'Remaining letters: 5', '', '==================================================', '📝 MATCH REPORT CARD', '==================================================', '', 'Names: Ram & Sita', 'Status: 💍 MARRIAGE 💍', 'Marital Bliss: 50%', '', '==================================================', '📋 COPY TO SHARE:', '✨ FLAMES Match Report ✨', 'Ram + Sita', 'Result: Marriage 💍', 'Marital Bliss: 50%', '==================================================', '', '==================================================', '📊 SESSION STATS', '==================================================', '  Total Rounds Played : 1', '--------------------------------------------------', '  Friends     :  0  ', '  Love        :  0  ', '  Affection   :  0  ', '  Marriage    :  1  █', '  Enemies     :  0  ', '  Siblings    :  0  ', '--------------------------------------------------', '  Most Common Result  : Marriage 💍', '  Avg Score           : 50.0%', '==================================================', '', '👋 Thanks for playing FLAMES! Goodbye!']
+
+======================================================================
+FAIL: test_smallest_valid_input (test_flames_main_trace.FlamesMain.test_smallest_valid_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmppv3j73np/copy/games/FLAMES-Game/test_flames_main_trace.py", line 66, in test_smallest_valid_input
+    self.assertIn(expected, lines)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'Status: 😈 ENEMIES 😈' not found in ['', '==================================================', '🔥 FLAMES GAME - FIND YOUR RELATIONSHIP STATUS! 🔥', '==================================================', '', 'F - Friends 🤝', 'L - Love ❤️', 'A - Affection 😊', 'M - Marriage 💍', 'E - Enemies 😈', 'S - Siblings 🏠', '==================================================', '', 'After removing common letters:', 'Remaining letters: 2', '', '==================================================', '📝 MATCH REPORT CARD', '==================================================', '', 'Names: A & B', 'Status: 🤝 FRIENDS 🤝', 'Bond Strength: 30%', '', '==================================================', '📋 COPY TO SHARE:', '✨ FLAMES Match Report ✨', 'A + B', 'Result: Friends 🤝', 'Bond Strength: 30%', '==================================================', '', '==================================================', '📊 SESSION STATS', '==================================================', '  Total Rounds Played : 1', '--------------------------------------------------', '  Friends     :  1  █', '  Love        :  0  ', '  Affection   :  0  ', '  Marriage    :  0  ', '  Enemies     :  0  ', '  Siblings    :  0  ', '--------------------------------------------------', '  Most Common Result  : Friends 🤝', '  Avg Score           : 30.0%', '==================================================', '', '👋 Thanks for playing FLAMES! Goodbye!']
+
+======================================================================
+FAIL: test_two_rounds_update_session_stats (test_flames_main_trace.FlamesMain.test_two_rounds_update_session_stats)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/3k/_7832t556v18mx84c3r1xg0c0000gn/T/tmppv3j73np/copy/games/FLAMES-Game/test_flames_main_trace.py", line 131, in test_two_rounds_update_session_stats
+    self.assertIn(expected, lines)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: '  Enemies     :  1  █' not found in ['', '==================================================', '🔥 FLAMES GAME - FIND YOUR RELATIONSHIP STATUS! 🔥', '==================================================', '', 'F - Friends 🤝', 'L - Love ❤️', 'A - Affection 😊', 'M - Marriage 💍', 'E - Enemies 😈', 'S - Siblings 🏠', '==================================================', '', 'After removing common letters:', 'Remaining letters: 2', '', '==================================================', '📝 MATCH REPORT CARD', '==================================================', '', 'Names: A & B', 'Status: 🤝 FRIENDS 🤝', 'Bond Strength: 30%', '', '==================================================', '📋 COPY TO SHARE:', '✨ FLAMES Match Report ✨', 'A + B', 'Result: Friends 🤝', 'Bond Strength: 30%', '==================================================', '', '==================================================', '🔥 FLAMES GAME - FIND YOUR RELATIONSHIP STATUS! 🔥', '==================================================', '', 'F - Friends 🤝', 'L - Love ❤️', 'A - Affection 😊', 'M - Marriage 💍', 'E - Enemies 😈', 'S - Siblings 🏠', '==================================================', '', 'After removing common letters:', 'Remaining letters: 5', '', '==================================================', '📝 MATCH REPORT CARD', '==================================================', '', 'Names: Ram & Sita', 'Status: 💍 MARRIAGE 💍', 'Marital Bliss: 50%', '', '==================================================', '📋 COPY TO SHARE:', '✨ FLAMES Match Report ✨', 'Ram + Sita', 'Result: Marriage 💍', 'Marital Bliss: 50%', '==================================================', '', '==================================================', '📊 SESSION STATS', '==================================================', '  Total Rounds Played : 2', '--------------------------------------------------', '  Friends     :  1  █', '  Love        :  0  ', '  Affection   :  0  ', '  Marriage    :  1  █', '  Enemies     :  0  ', '  Siblings    :  0  ', '--------------------------------------------------', '  Most Common Result  : Friends 🤝', '  Avg Score           : 40.0%', '==================================================', '', '👋 Thanks for playing FLAMES! Goodbye!']
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+FAILED (failures=6)
+
+self-test: broken copy exit=1, tests=9

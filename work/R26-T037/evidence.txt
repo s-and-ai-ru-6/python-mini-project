@@ -1,0 +1,19 @@
+command: /Users/sahilsewani/python-mini-project/.venv/bin/python3 -m unittest discover -v -s games/FLAMES-Game -p test_flames_*.py
+python: 3.15.2 (macOS-27.2.1-arm64-arm-64bit-Mach-O)
+tests run: 9
+exit code: 0
+
+test_documented_example_runs_and_output_matches (test_flames_docstring_example.DocstringExample.test_documented_example_runs_and_output_matches) ... ok
+test_documented_removal_order_matches_independent_trace (test_flames_docstring_example.DocstringExample.test_documented_removal_order_matches_independent_trace) ... ok
+test_100_seeded_cases_match_independent_count_out (test_flames_main_trace.FlamesMain.test_100_seeded_cases_match_independent_count_out) ... ok
+test_degenerate_case_skips_game (test_flames_main_trace.FlamesMain.test_degenerate_case_skips_game) ... ok
+test_invalid_inputs_are_retried (test_flames_main_trace.FlamesMain.test_invalid_inputs_are_retried) ... ok
+test_ordinary_input (test_flames_main_trace.FlamesMain.test_ordinary_input) ... ok
+test_same_inputs_give_identical_output (test_flames_main_trace.FlamesMain.test_same_inputs_give_identical_output) ... ok
+test_smallest_valid_input (test_flames_main_trace.FlamesMain.test_smallest_valid_input) ... ok
+test_two_rounds_update_session_stats (test_flames_main_trace.FlamesMain.test_two_rounds_update_session_stats) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.010s
+
+OK
