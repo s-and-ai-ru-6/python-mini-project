@@ -1,0 +1,116 @@
+{
+  "task": "R26-T058",
+  "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 work/R26-T058/check.py",
+  "test_count": 10,
+  "tool_versions": {
+    "python": "3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "platform": "darwin"
+  },
+  "checks": [
+    {
+      "name": "preconditions_anchor",
+      "anchors": {
+        "source_line_14": "triangle = []",
+        "source_line_17": "row = [1]"
+      },
+      "passed": true
+    },
+    {
+      "name": "absent_result_smallest_input_zero",
+      "input": {
+        "n": 0
+      },
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "absent_result_negative_input",
+      "input": {
+        "n": -1
+      },
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "smallest_positive_input",
+      "input": {
+        "n": 1
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_five",
+      "input": {
+        "n": 5
+      },
+      "expected": [
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          6,
+          4,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          6,
+          4,
+          1
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "status": "PASSED"
+}
