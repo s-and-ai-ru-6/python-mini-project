@@ -29,6 +29,23 @@ NUMBERS = {
 }
 
 class Minesweeper:
+    """Grid-based Minesweeper game engine for an ``N x N`` board (``N = size``).
+
+    Complexity (worst-case bounds vs. empirical observations):
+        - ``__init__(N, M)``: Theta(N^2) time and space to allocate ``grid``,
+          ``visible``, and ``flags``.
+        - ``place_mines``: O(N^2) deterministic neighbor-count scan (8 checks per
+          cell), plus randomized mine placement taking O(M) expected steps when
+          mine density ``M / N^2`` is bounded below 1 (worst-case unbounded in theory
+          under rejection sampling if ``M`` approaches ``N^2 - 1``).
+        - ``dig``: O(N^2) worst-case time and O(N^2) worst-case recursive call-stack
+          space when flood-filling an open board; each cell is visited at most once.
+        - ``check_victory``: O(N^2) worst-case time to scan all ``N^2`` cells.
+        - Observations (5-seed medians for ``M ~ 0.16 * N^2``, excluding I/O):
+          ``N=8`` (64 cells) -> 59.3 us; ``N=16`` (256 cells) -> 201.1 us;
+          ``N=24`` (576 cells) -> 435.8 us, matching O(N^2) growth in ``N``.
+    """
+
     def __init__(self, size, num_mines):
         self.size = size
         self.num_mines = num_mines

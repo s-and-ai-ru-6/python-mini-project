@@ -1,0 +1,197 @@
+{
+  "task_id": "R26-T049",
+  "target": "games/Minesweeper/minesweeper.py::Minesweeper",
+  "input_size_definition": "N = board side length (N x N = N^2 cells), with M = num_mines <= 0.16 * N^2.",
+  "preconditions": {
+    "numbers_mapping": "games/Minesweeper/minesweeper.py:L19-L29 (`NUMBERS = {0: '\u2b1b', 1: '1\ufe0f\u20e3', ..., 8: '8\ufe0f\u20e3'}`)",
+    "minesweeper_init": "games/Minesweeper/minesweeper.py:L49-L57 (`Minesweeper(size, num_mines)` allocates `size x size` grid, visible, flags)",
+    "place_mines_safe_cell": "games/Minesweeper/minesweeper.py:L59-L67 (`(r, c) != (safe_r, safe_c)` requires `0 <= num_mines <= size**2 - 1`)",
+    "neighbor_offset": "games/Minesweeper/minesweeper.py:L79 (`nr, nc = r + dr, c + dc` over 8 neighbors)",
+    "dig_flood_fill": "games/Minesweeper/minesweeper.py:L117-L139 (recursive DFS flood-fill visits each revealed cell once; `size <= 24` keeps `size**2 <= 576` below Python's default recursion limit)"
+  },
+  "literal_fixtures": [
+    {
+      "name": "smallest_valid_input",
+      "input": {
+        "size": 1,
+        "num_mines": 0,
+        "dig": [
+          0,
+          0
+        ]
+      },
+      "expected_grid": [
+        [
+          0
+        ]
+      ],
+      "actual_grid": [
+        [
+          0
+        ]
+      ],
+      "expected_victory": true,
+      "actual_victory": true
+    },
+    {
+      "name": "ordinary_seeded_3x3",
+      "input": {
+        "size": 3,
+        "num_mines": 1,
+        "seed": 42,
+        "dig": [
+          0,
+          0
+        ]
+      },
+      "expected_grid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          -1,
+          1,
+          0
+        ]
+      ],
+      "actual_grid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          -1,
+          1,
+          0
+        ]
+      ],
+      "expected_board": "   0  1  2  \n 0 \u2b1b \u2b1b \u2b1b \n 1 1\ufe0f\u20e3 1\ufe0f\u20e3 \u2b1b \n 2 \u2b1c 1\ufe0f\u20e3 \u2b1b \n",
+      "actual_board": "   0  1  2  \n 0 \u2b1b \u2b1b \u2b1b \n 1 1\ufe0f\u20e3 1\ufe0f\u20e3 \u2b1b \n 2 \u2b1c 1\ufe0f\u20e3 \u2b1b \n"
+    }
+  ],
+  "scaling_experiment": [
+    {
+      "size_N": 8,
+      "cells_N2": 64,
+      "num_mines": 10,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "repetitions": 5,
+      "timings_us": [
+        69.5,
+        55.83,
+        53.29,
+        53.38,
+        55.96
+      ],
+      "median_us": 55.83,
+      "range_us": [
+        53.29,
+        69.5
+      ],
+      "revealed_cells_per_run": [
+        22,
+        4,
+        1,
+        6,
+        14
+      ],
+      "deterministic_neighbor_grid_scans": 576
+    },
+    {
+      "size_N": 16,
+      "cells_N2": 256,
+      "num_mines": 40,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "repetitions": 5,
+      "timings_us": [
+        193.0,
+        205.0,
+        194.79,
+        195.75,
+        209.88
+      ],
+      "median_us": 195.75,
+      "range_us": [
+        193.0,
+        209.88
+      ],
+      "revealed_cells_per_run": [
+        4,
+        25,
+        1,
+        11,
+        19
+      ],
+      "deterministic_neighbor_grid_scans": 2304
+    },
+    {
+      "size_N": 24,
+      "cells_N2": 576,
+      "num_mines": 90,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "repetitions": 5,
+      "timings_us": [
+        425.21,
+        431.25,
+        443.96,
+        452.25,
+        457.25
+      ],
+      "median_us": 443.96,
+      "range_us": [
+        425.21,
+        457.25
+      ],
+      "revealed_cells_per_run": [
+        16,
+        29,
+        1,
+        6,
+        42
+      ],
+      "deterministic_neighbor_grid_scans": 5184
+    }
+  ],
+  "complexity_statement": "Worst-case time per board setup + full flood-fill + victory scan is O(N^2) in board side length N (linear in cell count C = N^2, assuming mine density M/N^2 is bounded away from 1 so rejection sampling in place_mines takes O(M) expected steps). Recursive dig call-stack space is O(N^2) in the worst case. Observed 5-run medians across N=8 (64 cells), N=16 (256 cells), and N=24 (576 cells) confirm quadratic scaling in N.",
+  "native_check": {
+    "command": "/Users/navyakapoor13/Downloads/S&Ai/python-mini-project/.venv/bin/python -m pytest tests/test_minesweeper.py -v",
+    "returncode": 0,
+    "passed_count": 2,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Users/navyakapoor13/Downloads/S&Ai/python-mini-project/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/navyakapoor13/Downloads/S&Ai/python-mini-project\nconfigfile: pyproject.toml\ncollecting ... collected 2 items\n\ntests/test_minesweeper.py::test_minesweeper_smallest_valid_input PASSED  [ 50%]\ntests/test_minesweeper.py::test_minesweeper_ordinary_seeded_3x3_board PASSED [100%]\n\n============================== 2 passed in 0.02s ==============================="
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "pytest": "pytest 9.2.0"
+  }
+}
