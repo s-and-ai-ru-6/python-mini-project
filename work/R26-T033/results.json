@@ -1,0 +1,91 @@
+{
+  "task": "R26-T033",
+  "module": "utilities/GPA-Calculator/main.py",
+  "unittest": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m unittest discover -s utilities/GPA-Calculator -p test_*.py",
+    "returncode": 0,
+    "test_count": 6
+  },
+  "tool_versions": {
+    "python": "3.14.3"
+  },
+  "cases": [
+    {
+      "case": "prompt_example_A3_B1",
+      "input": {
+        "courses": [
+          [
+            "A",
+            3
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "grade_points": {
+          "A": 4.0,
+          "B": 3.0
+        }
+      },
+      "expected": 3.75,
+      "actual_primary": 3.75,
+      "actual_secondary_normalized_weights": 3.75,
+      "passed": true
+    },
+    {
+      "case": "zero_total_credits_rejected",
+      "input": {
+        "courses": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ]
+        ],
+        "grade_points": {
+          "A": 4.0,
+          "B": 3.0
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "actual": {
+        "exception": "ValueError",
+        "message": "Total credits must be greater than zero"
+      },
+      "passed": true
+    },
+    {
+      "case": "unknown_grade_rejected",
+      "input": {
+        "courses": [
+          [
+            "A",
+            3
+          ],
+          [
+            "Z",
+            1
+          ]
+        ],
+        "grade_points": {
+          "A": 4.0,
+          "B": 3.0
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "actual": {
+        "exception": "ValueError",
+        "message": "Unknown grade: 'Z'"
+      },
+      "passed": true
+    }
+  ]
+}
