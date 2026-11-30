@@ -8,6 +8,14 @@ from utilities.multithreaded_scraper import MultithreadedScraper, DataExporter
 
 
 def main():
+    """Run the scraper CLI.
+
+    Invariant (checked by test_main_invariants.py): for any valid argv, the URLs,
+    workers, depth and delay reach MultithreadedScraper unchanged and in order
+    (defaults 5, 1, 0.2); the scraper's results are passed, unmodified and in the
+    same order, to exactly one exporter method (export_csv iff --format csv, else
+    export_json) together with the --output path; main() returns None.
+    """
     parser = argparse.ArgumentParser(description="High-Performance Multithreaded Web Scraper")
     parser.add_argument("urls", nargs="*", help="Target URL(s) to scrape")
     parser.add_argument("-w", "--workers", type=int, default=5, help="Number of concurrent worker threads (default: 5)")
