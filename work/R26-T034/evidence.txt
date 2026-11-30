@@ -1,0 +1,15 @@
+command: /Users/sahilsewani/python-mini-project/.venv/bin/python3 -m unittest -v utilities.multithreaded_scraper.test_main_invariants
+python: 3.15.2 (macOS-27.2.1-arm64-arm-64bit-Mach-O)
+tests run: 5
+exit code: 0
+
+test_empty_interactive_input_exits_zero (utilities.multithreaded_scraper.test_main_invariants.LiteralExamples.test_empty_interactive_input_exits_zero) ... ok
+test_interactive_input_splits_in_order (utilities.multithreaded_scraper.test_main_invariants.LiteralExamples.test_interactive_input_splits_in_order) ... ok
+test_ordinary_input (utilities.multithreaded_scraper.test_main_invariants.LiteralExamples.test_ordinary_input) ... ok
+test_smallest_valid_input (utilities.multithreaded_scraper.test_main_invariants.LiteralExamples.test_smallest_valid_input) ... ok
+test_invariants_over_100_seeded_cases (utilities.multithreaded_scraper.test_main_invariants.PropertyChecks.test_invariants_over_100_seeded_cases) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.019s
+
+OK
