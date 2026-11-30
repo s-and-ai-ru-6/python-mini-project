@@ -1,0 +1,154 @@
+{
+  "task": "R26-T059",
+  "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 work/R26-T059/check.py",
+  "test_count": 7,
+  "complexity_analysis": {
+    "input_size_variables": "R = len(puzzle['left']) (rows), C = len(puzzle['left'][0]) (cols)",
+    "worst_case_complexity": "O(R * C)",
+    "observed_performance": "Linear scaling with board area (R * C) under CPU-only benchmarks"
+  },
+  "tool_versions": {
+    "python": "3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "platform": "darwin"
+  },
+  "checks": [
+    {
+      "name": "preconditions_anchor",
+      "anchors": {
+        "source_line_3": "PUZZLES = [",
+        "source_line_52": "for row_number, (left, right) in enumerate(zip(puzzle['left'], puzzle['right']), start=1):"
+      },
+      "passed": true
+    },
+    {
+      "name": "smallest_valid_input",
+      "input": {
+        "left": [
+          "A"
+        ],
+        "right": [
+          "B"
+        ]
+      },
+      "output_matched": true,
+      "passed": true
+    },
+    {
+      "name": "ordinary_input",
+      "input": "PUZZLES[0]",
+      "output_verified": true,
+      "passed": true
+    },
+    {
+      "name": "scaling_experiment",
+      "benchmark": [
+        {
+          "size_name": "size_small",
+          "rows": 5,
+          "cols": 5,
+          "area_N": 25,
+          "repetitions": 5,
+          "median_ms": 0.0024,
+          "range_ms": 0.0017,
+          "durations_ms": [
+            0.0037,
+            0.0028,
+            0.0024,
+            0.0022,
+            0.002
+          ],
+          "correctness_verified": true
+        },
+        {
+          "size_name": "size_medium",
+          "rows": 20,
+          "cols": 20,
+          "area_N": 400,
+          "repetitions": 5,
+          "median_ms": 0.0062,
+          "range_ms": 0.0012,
+          "durations_ms": [
+            0.0066,
+            0.0062,
+            0.0058,
+            0.0055,
+            0.0068
+          ],
+          "correctness_verified": true
+        },
+        {
+          "size_name": "size_large",
+          "rows": 50,
+          "cols": 50,
+          "area_N": 2500,
+          "repetitions": 5,
+          "median_ms": 0.0145,
+          "range_ms": 0.0114,
+          "durations_ms": [
+            0.0159,
+            0.0245,
+            0.0135,
+            0.0145,
+            0.0131
+          ],
+          "correctness_verified": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "scaling_results": [
+    {
+      "size_name": "size_small",
+      "rows": 5,
+      "cols": 5,
+      "area_N": 25,
+      "repetitions": 5,
+      "median_ms": 0.0024,
+      "range_ms": 0.0017,
+      "durations_ms": [
+        0.0037,
+        0.0028,
+        0.0024,
+        0.0022,
+        0.002
+      ],
+      "correctness_verified": true
+    },
+    {
+      "size_name": "size_medium",
+      "rows": 20,
+      "cols": 20,
+      "area_N": 400,
+      "repetitions": 5,
+      "median_ms": 0.0062,
+      "range_ms": 0.0012,
+      "durations_ms": [
+        0.0066,
+        0.0062,
+        0.0058,
+        0.0055,
+        0.0068
+      ],
+      "correctness_verified": true
+    },
+    {
+      "size_name": "size_large",
+      "rows": 50,
+      "cols": 50,
+      "area_N": 2500,
+      "repetitions": 5,
+      "median_ms": 0.0145,
+      "range_ms": 0.0114,
+      "durations_ms": [
+        0.0159,
+        0.0245,
+        0.0135,
+        0.0145,
+        0.0131
+      ],
+      "correctness_verified": true
+    }
+  ],
+  "status": "PASSED"
+}
