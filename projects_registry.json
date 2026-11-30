@@ -909,6 +909,21 @@
     "path": "utilities/N-Queens/N-Queens.py"
   },
   {
+    "name": "GPA Calculator",
+    "emoji": "🎓",
+    "category": "utilities",
+    "difficulty": "beginner",
+    "description": "Calculate credit-weighted GPA from a supplied grade-point mapping.",
+    "keywords": [
+      "gpa",
+      "grade",
+      "credits",
+      "calculator",
+      "utility"
+    ],
+    "path": "utilities/GPA-Calculator/main.py"
+  },
+  {
     "name": "Mathematical Expression Parser",
     "emoji": "🧮",
     "category": "math",
