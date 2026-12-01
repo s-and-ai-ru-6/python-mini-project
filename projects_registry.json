@@ -259,6 +259,15 @@
     "path": "utilities/Text-to-Morse/Text-to-Morse.py"
   },
   {
+    "name": "Palindrome Finder",
+    "emoji": "🔁",
+    "category": "utilities",
+    "difficulty": "beginner",
+    "description": "Find words that read the same after lowercase normalization.",
+    "keywords": ["palindrome", "word", "reverse", "string", "normalization"],
+    "path": "utilities/Palindrome-Finder/main.py"
+  },
+  {
     "name": "Tower of Hanoi",
     "emoji": "🗼",
     "category": "utilities",
