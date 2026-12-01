@@ -7,6 +7,14 @@ from ai import AiEngine
 
 
 def main():
+    """Run the chess window until quit or the board reaches game over.
+
+    Each live mouse-down event is passed to the input handler, followed by one
+    computer move if the board remains active. The renderer draws once before
+    event processing and once per event batch, including the batch containing
+    QUIT. For example, one mouse-down then QUIT performs one input, one AI move,
+    the initial draw, and one final draw when the board is not already over.
+    """
     pygame.init()
     screen = pygame.display.set_mode((720, 720))
     loader = Loader()
