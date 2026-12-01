@@ -1,0 +1,77 @@
+R26-T040 Quick Sort Regression Tests
+====================================
+Python: 3.9.6 (default, Aug 25 2026, 21:26:21) 
+[Clang 21.0.0 (clang-2100.3.34.2)]
+Platform: macOS-27.2.1-arm64-arm-64bit
+Git: git version 2.54.0 (Apple Git-157)
+Command: /Users/parikshitmalik/Desktop/python-mini-project/.venv/bin/python3 -m unittest discover -s tests -p test_r26_t040.py -v
+
+
+Input: [2, 2, 2]
+Reverse: False
+Expected: [2, 2, 2]
+Actual: [2, 2, 2]
+
+Input: [1, 2, 3]
+Reverse: False
+Expected: [1, 2, 3]
+Actual: [1, 2, 3]
+
+Input: [3, 1, 2]
+Reverse: True
+Expected: [3, 2, 1]
+Actual: [3, 2, 1]
+
+Input: [2, 2, 1]
+Reverse: False
+Expected: [1, 2, 2]
+Actual: [1, 2, 2]
+
+Input: []
+Reverse: False
+Expected: []
+Actual: []
+
+Input: [2, 1]
+Reverse: False
+Expected: [1, 2]
+Actual: [1, 2]
+
+Input: [-1, -5, 0]
+Reverse: False
+Expected: [-5, -1, 0]
+Actual: [-5, -1, 0]
+
+Input: [3, 2, 1]
+Reverse: False
+Expected: [1, 2, 3]
+Actual: [1, 2, 3]
+
+Input: [5]
+Reverse: False
+Expected: [5]
+Actual: [5]
+
+Input: [3, 1, 2]
+Reverse: False
+Expected: [1, 2, 3]
+Actual: [1, 2, 3]
+
+test_all_equal (test_r26_t040.TestQuickSort) ... ok
+test_already_sorted (test_r26_t040.TestQuickSort) ... ok
+test_default_order (test_r26_t040.TestQuickSort) ... ok
+test_descending (test_r26_t040.TestQuickSort) ... ok
+test_duplicates (test_r26_t040.TestQuickSort) ... ok
+test_empty (test_r26_t040.TestQuickSort) ... ok
+test_minimal_pivot_preserved (test_r26_t040.TestQuickSort) ... ok
+test_negative_numbers (test_r26_t040.TestQuickSort) ... ok
+test_reverse_sorted (test_r26_t040.TestQuickSort) ... ok
+test_single (test_r26_t040.TestQuickSort) ... ok
+test_unsorted (test_r26_t040.TestQuickSort) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.000s
+
+OK
+
+Status: PASS

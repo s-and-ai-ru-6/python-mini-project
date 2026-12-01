@@ -1,0 +1,262 @@
+Quick Sort Mutation Experiment
+==============================
+Original: return quick_sort(left, reverse) + [pivot] + quick_sort(right, reverse)
+Mutated: return quick_sort(left, reverse) + quick_sort(right, reverse)
+
+Smallest failing input: [2, 1]
+Expected: [1, 2]
+
+
+Input: [2, 2, 2]
+Reverse: False
+Expected: [2, 2, 2]
+Actual: [2]
+
+Input: [1, 2, 3]
+Reverse: False
+Expected: [1, 2, 3]
+Actual: [1]
+
+Input: [3, 1, 2]
+Reverse: True
+Expected: [3, 2, 1]
+Actual: [3, 1]
+
+Input: [2, 2, 1]
+Reverse: False
+Expected: [1, 2, 2]
+Actual: [2]
+
+Input: []
+Reverse: False
+Expected: []
+Actual: []
+
+Input: [2, 1]
+Reverse: False
+Expected: [1, 2]
+Actual: [2]
+
+Input: [-1, -5, 0]
+Reverse: False
+Expected: [-5, -1, 0]
+Actual: [-1]
+
+Input: [3, 2, 1]
+Reverse: False
+Expected: [1, 2, 3]
+Actual: [3]
+
+Input: [5]
+Reverse: False
+Expected: [5]
+Actual: [5]
+
+Input: [3, 1, 2]
+Reverse: False
+Expected: [1, 2, 3]
+Actual: [1, 3]
+
+test_all_equal (test_r26_t040.TestQuickSort) ... FAIL
+test_already_sorted (test_r26_t040.TestQuickSort) ... FAIL
+test_default_order (test_r26_t040.TestQuickSort) ... FAIL
+test_descending (test_r26_t040.TestQuickSort) ... FAIL
+test_duplicates (test_r26_t040.TestQuickSort) ... FAIL
+test_empty (test_r26_t040.TestQuickSort) ... ok
+test_minimal_pivot_preserved (test_r26_t040.TestQuickSort) ... FAIL
+test_negative_numbers (test_r26_t040.TestQuickSort) ... FAIL
+test_reverse_sorted (test_r26_t040.TestQuickSort) ... FAIL
+test_single (test_r26_t040.TestQuickSort) ... ok
+test_unsorted (test_r26_t040.TestQuickSort) ... FAIL
+
+======================================================================
+FAIL: test_all_equal (test_r26_t040.TestQuickSort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 109, in test_all_equal
+    self.check_sort(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 51, in check_sort
+    self.assertEqual(actual, expected)
+AssertionError: Lists differ: [2] != [2, 2, 2]
+
+Second list contains 2 additional elements.
+First extra element 1:
+2
+
+- [2]
++ [2, 2, 2]
+
+======================================================================
+FAIL: test_already_sorted (test_r26_t040.TestQuickSort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 78, in test_already_sorted
+    self.check_sort(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 51, in check_sort
+    self.assertEqual(actual, expected)
+AssertionError: Lists differ: [1] != [1, 2, 3]
+
+Second list contains 2 additional elements.
+First extra element 1:
+2
+
+- [1]
++ [1, 2, 3]
+
+======================================================================
+FAIL: test_default_order (test_r26_t040.TestQuickSort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 121, in test_default_order
+    self.assertEqual(
+AssertionError: Lists differ: [1, 3] != [1, 2, 3]
+
+First differing element 1:
+3
+2
+
+Second list contains 1 additional elements.
+First extra element 2:
+3
+
+- [1, 3]
++ [1, 2, 3]
+?     +++
+
+
+======================================================================
+FAIL: test_descending (test_r26_t040.TestQuickSort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 96, in test_descending
+    self.check_sort(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 51, in check_sort
+    self.assertEqual(actual, expected)
+AssertionError: Lists differ: [3, 1] != [3, 2, 1]
+
+First differing element 1:
+1
+2
+
+Second list contains 1 additional elements.
+First extra element 2:
+1
+
+- [3, 1]
++ [3, 2, 1]
+?     +++
+
+
+======================================================================
+FAIL: test_duplicates (test_r26_t040.TestQuickSort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 72, in test_duplicates
+    self.check_sort(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 51, in check_sort
+    self.assertEqual(actual, expected)
+AssertionError: Lists differ: [2] != [1, 2, 2]
+
+First differing element 0:
+2
+1
+
+Second list contains 2 additional elements.
+First extra element 1:
+2
+
+- [2]
++ [1, 2, 2]
+
+======================================================================
+FAIL: test_minimal_pivot_preserved (test_r26_t040.TestQuickSort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 115, in test_minimal_pivot_preserved
+    self.check_sort(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 51, in check_sort
+    self.assertEqual(actual, expected)
+AssertionError: Lists differ: [2] != [1, 2]
+
+First differing element 0:
+2
+1
+
+Second list contains 1 additional elements.
+First extra element 1:
+2
+
+- [2]
++ [1, 2]
+
+======================================================================
+FAIL: test_negative_numbers (test_r26_t040.TestQuickSort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 103, in test_negative_numbers
+    self.check_sort(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 51, in check_sort
+    self.assertEqual(actual, expected)
+AssertionError: Lists differ: [-1] != [-5, -1, 0]
+
+First differing element 0:
+-1
+-5
+
+Second list contains 2 additional elements.
+First extra element 1:
+-1
+
+- [-1]
++ [-5, -1, 0]
+
+======================================================================
+FAIL: test_reverse_sorted (test_r26_t040.TestQuickSort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 84, in test_reverse_sorted
+    self.check_sort(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 51, in check_sort
+    self.assertEqual(actual, expected)
+AssertionError: Lists differ: [3] != [1, 2, 3]
+
+First differing element 0:
+3
+1
+
+Second list contains 2 additional elements.
+First extra element 1:
+2
+
+- [3]
++ [1, 2, 3]
+
+======================================================================
+FAIL: test_unsorted (test_r26_t040.TestQuickSort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 66, in test_unsorted
+    self.check_sort(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t040.py", line 51, in check_sort
+    self.assertEqual(actual, expected)
+AssertionError: Lists differ: [1, 3] != [1, 2, 3]
+
+First differing element 1:
+3
+2
+
+Second list contains 1 additional elements.
+First extra element 2:
+3
+
+- [1, 3]
++ [1, 2, 3]
+?     +++
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+FAILED (failures=9)
+
+Mutation detected: True

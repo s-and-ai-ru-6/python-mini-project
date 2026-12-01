@@ -40,9 +40,11 @@ def quick_sort(arr: list[int], reverse: bool = False) -> list[int]:
         else:
             right.append(value)
 
-    # Recursively sort left and right partitions, then combine
+    # Recursively sort both partitions and include the pivot.
+    # The pivot must be preserved exactly once so the output
+    # retains every input element, including duplicates.
+    # Regression tests protect ordering and multiplicity.
     return quick_sort(left, reverse) + [pivot] + quick_sort(right, reverse)
-
 
 def main() -> None:
     print("=" * 50)
