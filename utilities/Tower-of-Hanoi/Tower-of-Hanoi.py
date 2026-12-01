@@ -1,39 +1,43 @@
-import tkinter as tk
+def main(tk_module=None):
+    """Run the UI with Tkinter or an injected compatible test double."""
+    if tk_module is None:
+        import tkinter as tk
 
-
-def main():
-    root = tk.Tk()
+        ui = tk
+    else:
+        ui = tk_module
+    root = ui.Tk()
     root.title("Tower of Hanoi")
     root.geometry("800x600")
 
-    goal_label = tk.Label(
+    goal_label = ui.Label(
         root,
         text="Goal: Move all disks from Tower A to Tower C without placing a larger disk on a smaller disk.",
         font=("Arial", 11)
     )
     goal_label.pack(pady=5)
 
-    title_label = tk.Label(root, text="Tower of Hanoi", font=("Arial", 20, "bold"))
+    title_label = ui.Label(root, text="Tower of Hanoi", font=("Arial", 20, "bold"))
     title_label.pack(pady=10)
 
-    control_frame = tk.Frame(root)
+    control_frame = ui.Frame(root)
     control_frame.pack()
 
-    disk_label = tk.Label(control_frame, text="Number of Disks:")
-    disk_label.pack(side=tk.LEFT)
-    disk_entry = tk.Entry(control_frame, width=5)
-    disk_entry.pack(side=tk.LEFT, padx=5)
+    disk_label = ui.Label(control_frame, text="Number of Disks:")
+    disk_label.pack(side=ui.LEFT)
+    disk_entry = ui.Entry(control_frame, width=5)
+    disk_entry.pack(side=ui.LEFT, padx=5)
 
-    move_label = tk.Label(root, text="Moves:0", font=("Arial", 12))
+    move_label = ui.Label(root, text="Moves:0", font=("Arial", 12))
     move_label.pack(pady=10)
 
-    feedback_label = tk.Label(root, text="", font=("Arial", 12))
+    feedback_label = ui.Label(root, text="", font=("Arial", 12))
     feedback_label.pack()
 
-    hint_label = tk.Label(root, text="Hint: Click Hint button for help.", font=("Arial", 11))
+    hint_label = ui.Label(root, text="Hint: Click Hint button for help.", font=("Arial", 11))
     hint_label.pack()
 
-    canvas = tk.Canvas(root, width=700, height=400, bg="white")
+    canvas = ui.Canvas(root, width=700, height=400, bg="white")
     canvas.pack(pady=20)
 
     towers = {"A": [], "B": [], "C": []}
@@ -215,32 +219,32 @@ def main():
             text="Hint: Click Hint button for help."
         )
 
-        disk_entry.delete(0, tk.END)
+        disk_entry.delete(0, ui.END)
 
     canvas.bind("<Button-1>", handle_click)
-    start_button = tk.Button(control_frame, text='START', command=start_game)
-    start_button.pack(side=tk.LEFT)
+    start_button = ui.Button(control_frame, text='START', command=start_game)
+    start_button.pack(side=ui.LEFT)
 
-    hint_button = tk.Button(
+    hint_button = ui.Button(
         control_frame,
         text="HINT",
         command=show_hint
     )
-    hint_button.pack(side=tk.LEFT, padx=5)
+    hint_button.pack(side=ui.LEFT, padx=5)
 
-    reset_button = tk.Button(
+    reset_button = ui.Button(
         control_frame,
         text="RESET",
         command=reset_game
     )
-    reset_button.pack(side=tk.LEFT, padx=5)
+    reset_button.pack(side=ui.LEFT, padx=5)
 
-    try_again_button = tk.Button(
+    try_again_button = ui.Button(
         control_frame,
         text="TRY AGAIN",
         command=try_again
     )
-    try_again_button.pack(side=tk.LEFT, padx=5)
+    try_again_button.pack(side=ui.LEFT, padx=5)
 
     root.mainloop()
 
