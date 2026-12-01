@@ -35,7 +35,11 @@ BEEP_FREQ      = 700   # Hz  – comfortable mid-range tone
 
 
 def _sleep_ms(ms: int) -> None:
-    """Sleep for *ms* milliseconds."""
+    """Sleep once for *ms* milliseconds (one call to ``time.sleep(ms / 1000)``).
+
+    For a non-negative integer duration, the helper converts milliseconds to
+    seconds without changing the value or relying on wall-clock timing.
+    """
     time.sleep(ms / 1000.0)
 
 
