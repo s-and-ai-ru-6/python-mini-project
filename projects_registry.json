@@ -923,7 +923,21 @@
       "calculator"
     ],
     "path": "expression_parser/main.py"
+  },
+  {
+  "name": "Word Counter",
+  "emoji": "📝",
+  "category": "utilities",
+  "difficulty": "beginner",
+  "description": "Count word frequencies in a text.",
+  "keywords": [
+    "word",
+    "counter",
+    "text",
+    "frequency",
+    "utility"
+  ],
+  "path": "utilities/Word-Counter/main.py"
   }
 ]
-
 

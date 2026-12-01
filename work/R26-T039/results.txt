@@ -1,0 +1,100 @@
+R26-T039 Word Counter
+=============================================
+Python: 3.9.6 (default, Aug 25 2026, 21:26:21) 
+[Clang 21.0.0 (clang-2100.3.34.2)]
+Platform: macOS-27.2.1-arm64-arm-64bit
+git version 2.54.0 (Apple Git-157)
+
+Command: /Users/parikshitmalik/Desktop/python-mini-project/.venv/bin/python3 -m unittest discover -s utilities/Word-Counter -p test_*.py -v
+
+Input: 'HELLO Hello hello'
+Expected: {'hello': 3}
+Actual: {'hello': 3}
+
+Input: ''
+Expected: {}
+Actual: {}
+
+Input: "don't don't"
+Expected: {"don't": 2}
+Actual: {"don't": 2}
+
+Input: '!!! ... ???'
+Expected: {}
+Actual: {}
+
+Input: ' \t\n '
+Expected: {}
+Actual: {}
+
+Input: 'apple, apple! banana.'
+Expected: {'apple': 2, 'banana': 1}
+Actual: {'apple': 2, 'banana': 1}
+
+Input: 'Tea, tea! coffee'
+Expected: {'tea': 2, 'coffee': 1}
+Actual: {'tea': 2, 'coffee': 1}
+
+Input: 'Python'
+Expected: {'python': 1}
+Actual: {'python': 1}
+
+Input: 'tea\tcoffee\ntea'
+Expected: {'tea': 2, 'coffee': 1}
+Actual: {'tea': 2, 'coffee': 1}
+
+test_case_insensitive (test_main.TestWordCounter) ... ok
+test_empty_input (test_main.TestWordCounter) ... ok
+test_import_without_cli (test_main.TestWordCounter) ... ok
+test_internal_punctuation (test_main.TestWordCounter) ... ok
+test_only_punctuation (test_main.TestWordCounter) ... ok
+test_only_whitespace (test_main.TestWordCounter) ... ok
+test_punctuation (test_main.TestWordCounter) ... ok
+test_required_example (test_main.TestWordCounter) ... ok
+test_single_word (test_main.TestWordCounter) ... ok
+test_whitespace (test_main.TestWordCounter) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.024s
+
+OK
+
+
+Command: /Users/parikshitmalik/Desktop/python-mini-project/.venv/bin/python3 work/R26-T039/benchmark.py
+Word Counter Complexity Experiment
+Python: 3.9.6
+Platform: macOS-27.2.1-arm64-arm-64bit
+
+Input size: 1000
+Input: 'Tea! ' repeated 1000 times
+Characters: 5000
+Expected: {'tea': 1000}
+Actual: {'tea': 1000}
+Token iterations: 1000
+Repetitions: 5
+Median seconds: 0.00029862
+Status: PASS
+
+Input size: 10000
+Input: 'Tea! ' repeated 10000 times
+Characters: 50000
+Expected: {'tea': 10000}
+Actual: {'tea': 10000}
+Token iterations: 10000
+Repetitions: 5
+Median seconds: 0.00247067
+Status: PASS
+
+Input size: 100000
+Input: 'Tea! ' repeated 100000 times
+Characters: 500000
+Expected: {'tea': 100000}
+Actual: {'tea': 100000}
+Token iterations: 100000
+Repetitions: 5
+Median seconds: 0.01320167
+Status: PASS
+
+
+
+Status: PASS
