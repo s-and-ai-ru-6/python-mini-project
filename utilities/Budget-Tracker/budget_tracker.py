@@ -20,6 +20,11 @@ FIELDNAMES = ["id", "date", "type", "category", "description", "amount"]
 
 def initialize_file():
     """Create the CSV file with headers if it doesn't exist."""
+    """Create a header-only CSV when DATA_FILE is absent.
+    The parent directory must exist and be writable.
+    An existing file is preserved without modification.
+    Repeated calls are safe and do not duplicate headers.
+    """
     if not os.path.exists(DATA_FILE):
         with open(DATA_FILE, mode="w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=FIELDNAMES)

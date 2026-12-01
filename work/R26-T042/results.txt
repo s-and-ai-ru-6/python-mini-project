@@ -1,0 +1,11 @@
+test_existing_header (test_r26_t042.TestInitializeFile) ... ok
+test_existing_transaction (test_r26_t042.TestInitializeFile) ... ok
+test_missing_file (test_r26_t042.TestInitializeFile) ... ok
+test_repeated_initialization (test_r26_t042.TestInitializeFile) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+Python 3.9.6
+git version 2.54.0 (Apple Git-157)
