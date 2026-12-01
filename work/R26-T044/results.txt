@@ -1,0 +1,436 @@
+Python: 3.9.6 (default, Aug 25 2026, 21:26:21) 
+[Clang 21.0.0 (clang-2100.3.34.2)]
+Platform: macOS-27.2.1-arm64-arm-64bit
+Command: /Users/parikshitmalik/Desktop/python-mini-project/.venv/bin/python3 -m unittest discover -s tests -p test_r26_t044.py -v
+Random seed: 42
+Generated cases: 100
+git version 2.54.0 (Apple Git-157)
+
+Source references:
+Line 37: color_map = {
+Line 44: sequence = []
+Line 45: round_number = 0
+Line 57: round_number += 1
+Line 61: sequence.append(new_emoji)
+Line 84: valid_input = all(inp in color_map for inp in player_input)
+Line 111: replay_choice = input("🔁 Do you want to play again? (Y/N): ").strip().upper()
+
+
+Input: ['', 'R', 'B', 'N']
+Expected: (2, ['🔴', '🟢'])
+Actual: (2, ['🔴', '🟢'])
+
+Input: ['', 'B', 'B B', 'B B R', 'R', 'N']
+Expected: (4, ['🔵', '🔵', '🔴', '🔴'])
+Actual: (4, ['🔵', '🔵', '🔴', '🔴'])
+
+Input: ['', 'Y', 'Y R', 'Y R R', 'Y R R R', 'Y R R R B', 'Y R R R B B', 'Y R R R B B R', 'Y R R R B B R B', 'Y R R R B B R B Y', 'R', 'N']
+Expected: (10, ['🟡', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴', '🔵', '🟡', '🔵'])
+Actual: (10, ['🟡', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴', '🔵', '🟡', '🔵'])
+
+Input: ['', 'G', 'G R', 'G R B', 'G R B Y', 'G R B Y G', 'G R B Y G G', 'G R B Y G G B', 'R', 'N']
+Expected: (8, ['🟢', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵', '🔵'])
+Actual: (8, ['🟢', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵', '🔵'])
+
+Input: ['', 'R', 'R R', 'R R Y', 'R R Y R', 'R R Y R G', 'B', 'N']
+Expected: (6, ['🔴', '🔴', '🟡', '🔴', '🟢', '🟢'])
+Actual: (6, ['🔴', '🔴', '🟡', '🔴', '🟢', '🟢'])
+
+Input: ['', 'G', 'G R', 'G R Y', 'G R Y R', 'G R Y R Y', 'G R Y R Y R', 'G R Y R Y R G', 'G R Y R Y R G G', 'G R Y R Y R G G B', 'R', 'N']
+Expected: (10, ['🟢', '🔴', '🟡', '🔴', '🟡', '🔴', '🟢', '🟢', '🔵', '🔴'])
+Actual: (10, ['🟢', '🔴', '🟡', '🔴', '🟡', '🔴', '🟢', '🟢', '🔵', '🔴'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🔵'])
+Actual: (1, ['🔵'])
+
+Input: ['', 'R', 'R B', 'R B R', 'R B R Y', 'B', 'N']
+Expected: (5, ['🔴', '🔵', '🔴', '🟡', '🟢'])
+Actual: (5, ['🔴', '🔵', '🔴', '🟡', '🟢'])
+
+Input: ['', 'G', 'G B', 'G B G', 'G B G G', 'G B G G B', 'G B G G B G', 'G B G G B G R', 'R', 'N']
+Expected: (8, ['🟢', '🔵', '🟢', '🟢', '🔵', '🟢', '🔴', '🔵'])
+Actual: (8, ['🟢', '🔵', '🟢', '🟢', '🔵', '🟢', '🔴', '🔵'])
+
+Input: ['', 'B', 'B B', 'B B Y', 'B B Y Y', 'B B Y Y G', 'B B Y Y G B', 'B B Y Y G B G', 'B B Y Y G B G R', 'R', 'N']
+Expected: (9, ['🔵', '🔵', '🟡', '🟡', '🟢', '🔵', '🟢', '🔴', '🔵'])
+Actual: (9, ['🔵', '🔵', '🟡', '🟡', '🟢', '🔵', '🟢', '🔴', '🔵'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🟢'])
+Actual: (1, ['🟢'])
+
+Input: ['', 'G', 'G R', 'G R B', 'G R B G', 'G R B G B', 'G R B G B Y', 'R', 'N']
+Expected: (7, ['🟢', '🔴', '🔵', '🟢', '🔵', '🟡', '🟡'])
+Actual: (7, ['🟢', '🔴', '🔵', '🟢', '🔵', '🟡', '🟡'])
+
+Input: ['', 'B', 'B G', 'B G B', 'B G B B', 'B G B B G', 'B G B B G Y', 'B G B B G Y Y', 'R', 'N']
+Expected: (8, ['🔵', '🟢', '🔵', '🔵', '🟢', '🟡', '🟡', '🟢'])
+Actual: (8, ['🔵', '🟢', '🔵', '🔵', '🟢', '🟡', '🟡', '🟢'])
+
+Input: ['', 'B', 'B Y', 'B Y R', 'R', 'N']
+Expected: (4, ['🔵', '🟡', '🔴', '🔴'])
+Actual: (4, ['🔵', '🟡', '🔴', '🔴'])
+
+Input: ['', 'B', 'R', 'N']
+Expected: (2, ['🔵', '🔵'])
+Actual: (2, ['🔵', '🔵'])
+
+Input: ['', 'R', 'R Y', 'R Y Y', 'R Y Y Y', 'R Y Y Y G', 'R Y Y Y G R', 'B', 'N']
+Expected: (7, ['🔴', '🟡', '🟡', '🟡', '🟢', '🔴', '🔴'])
+Actual: (7, ['🔴', '🟡', '🟡', '🟡', '🟢', '🔴', '🔴'])
+
+Input: ['', 'G', 'G G', 'G G R', 'G G R G', 'G G R G Y', 'G G R G Y B', 'G G R G Y B Y', 'G G R G Y B Y R', 'R', 'N']
+Expected: (9, ['🟢', '🟢', '🔴', '🟢', '🟡', '🔵', '🟡', '🔴', '🟢'])
+Actual: (9, ['🟢', '🟢', '🔴', '🟢', '🟡', '🔵', '🟡', '🔴', '🟢'])
+
+Input: ['', 'B', 'B R', 'B R G', 'B R G B', 'B R G B B', 'B R G B B G', 'B R G B B G B', 'B R G B B G B R', 'R', 'N']
+Expected: (9, ['🔵', '🔴', '🟢', '🔵', '🔵', '🟢', '🔵', '🔴', '🟢'])
+Actual: (9, ['🔵', '🔴', '🟢', '🔵', '🔵', '🟢', '🔵', '🔴', '🟢'])
+
+Input: ['', 'R', 'R R', 'R R G', 'R R G G', 'R R G G B', 'R R G G B R', 'R R G G B R B', 'B', 'N']
+Expected: (8, ['🔴', '🔴', '🟢', '🟢', '🔵', '🔴', '🔵', '🔴'])
+Actual: (8, ['🔴', '🔴', '🟢', '🟢', '🔵', '🔴', '🔵', '🔴'])
+
+Input: ['', 'Y', 'R', 'N']
+Expected: (2, ['🟡', '🔴'])
+Actual: (2, ['🟡', '🔴'])
+
+Input: ['', 'B', 'B B', 'B B Y', 'B B Y B', 'B B Y B G', 'B B Y B G Y', 'B B Y B G Y B', 'B B Y B G Y B B', 'R', 'N']
+Expected: (9, ['🔵', '🔵', '🟡', '🔵', '🟢', '🟡', '🔵', '🔵', '🟢'])
+Actual: (9, ['🔵', '🔵', '🟡', '🔵', '🟢', '🟡', '🔵', '🔵', '🟢'])
+
+Input: ['', 'G', 'G Y', 'G Y Y', 'G Y Y R', 'G Y Y R B', 'G Y Y R B B', 'R', 'N']
+Expected: (7, ['🟢', '🟡', '🟡', '🔴', '🔵', '🔵', '🔴'])
+Actual: (7, ['🟢', '🟡', '🟡', '🔴', '🔵', '🔵', '🔴'])
+
+Input: ['', 'R', 'R B', 'R B B', 'R B B R', 'R B B R R', 'B', 'N']
+Expected: (6, ['🔴', '🔵', '🔵', '🔴', '🔴', '🔴'])
+Actual: (6, ['🔴', '🔵', '🔵', '🔴', '🔴', '🔴'])
+
+Input: ['', 'R', 'R R', 'R R G', 'B', 'N']
+Expected: (4, ['🔴', '🔴', '🟢', '🔴'])
+Actual: (4, ['🔴', '🔴', '🟢', '🔴'])
+
+Input: ['', 'B', 'B G', 'B G Y', 'B G Y B', 'B G Y B B', 'B G Y B B Y', 'B G Y B B Y B', 'B G Y B B Y B Y', 'R', 'N']
+Expected: (9, ['🔵', '🟢', '🟡', '🔵', '🔵', '🟡', '🔵', '🟡', '🟡'])
+Actual: (9, ['🔵', '🟢', '🟡', '🔵', '🔵', '🟡', '🔵', '🟡', '🟡'])
+
+Input: ['', 'R', 'R R', 'R R Y', 'B', 'N']
+Expected: (4, ['🔴', '🔴', '🟡', '🟢'])
+Actual: (4, ['🔴', '🔴', '🟡', '🟢'])
+
+Input: ['', 'Y', 'Y Y', 'Y Y R', 'Y Y R R', 'Y Y R R R', 'Y Y R R R Y', 'R', 'N']
+Expected: (7, ['🟡', '🟡', '🔴', '🔴', '🔴', '🟡', '🟢'])
+Actual: (7, ['🟡', '🟡', '🔴', '🔴', '🔴', '🟡', '🟢'])
+
+Input: ['', 'B', 'R', 'N']
+Expected: (2, ['🔵', '🔵'])
+Actual: (2, ['🔵', '🔵'])
+
+Input: ['', 'Y', 'Y B', 'Y B Y', 'R', 'N']
+Expected: (4, ['🟡', '🔵', '🟡', '🔵'])
+Actual: (4, ['🟡', '🔵', '🟡', '🔵'])
+
+Input: ['', 'Y', 'Y B', 'Y B R', 'Y B R Y', 'R', 'N']
+Expected: (5, ['🟡', '🔵', '🔴', '🟡', '🔴'])
+Actual: (5, ['🟡', '🔵', '🔴', '🟡', '🔴'])
+
+Input: ['', 'B', 'N']
+Expected: (1, ['🔴'])
+Actual: (1, ['🔴'])
+
+Input: ['', 'B', 'R', 'N']
+Expected: (2, ['🔵', '🔵'])
+Actual: (2, ['🔵', '🔵'])
+
+Input: ['', 'Y', 'Y Y', 'Y Y B', 'Y Y B Y', 'Y Y B Y R', 'Y Y B Y R B', 'R', 'N']
+Expected: (7, ['🟡', '🟡', '🔵', '🟡', '🔴', '🔵', '🟡'])
+Actual: (7, ['🟡', '🟡', '🔵', '🟡', '🔴', '🔵', '🟡'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🟡'])
+Actual: (1, ['🟡'])
+
+Input: ['', 'Y', 'Y G', 'Y G Y', 'Y G Y Y', 'R', 'N']
+Expected: (5, ['🟡', '🟢', '🟡', '🟡', '🔵'])
+Actual: (5, ['🟡', '🟢', '🟡', '🟡', '🔵'])
+
+Input: ['', 'G', 'G B', 'G B R', 'R', 'N']
+Expected: (4, ['🟢', '🔵', '🔴', '🔴'])
+Actual: (4, ['🟢', '🔵', '🔴', '🔴'])
+
+Input: ['', 'R', 'R R', 'R R Y', 'R R Y B', 'R R Y B R', 'B', 'N']
+Expected: (6, ['🔴', '🔴', '🟡', '🔵', '🔴', '🔴'])
+Actual: (6, ['🔴', '🔴', '🟡', '🔵', '🔴', '🔴'])
+
+Input: ['', 'R', 'R R', 'B', 'N']
+Expected: (3, ['🔴', '🔴', '🔵'])
+Actual: (3, ['🔴', '🔴', '🔵'])
+
+Input: ['', 'R', 'R B', 'R B R', 'R B R R', 'R B R R Y', 'R B R R Y G', 'B', 'N']
+Expected: (7, ['🔴', '🔵', '🔴', '🔴', '🟡', '🟢', '🟢'])
+Actual: (7, ['🔴', '🔵', '🔴', '🔴', '🟡', '🟢', '🟢'])
+
+Input: ['', 'G', 'G B', 'G B G', 'R', 'N']
+Expected: (4, ['🟢', '🔵', '🟢', '🟡'])
+Actual: (4, ['🟢', '🔵', '🟢', '🟡'])
+
+Input: ['', 'G', 'G Y', 'R', 'N']
+Expected: (3, ['🟢', '🟡', '🟢'])
+Actual: (3, ['🟢', '🟡', '🟢'])
+
+Input: ['', 'R', 'B', 'N']
+Expected: (2, ['🔴', '🟡'])
+Actual: (2, ['🔴', '🟡'])
+
+Input: ['', 'R', 'R R', 'R R B', 'R R B G', 'R R B G B', 'R R B G B G', 'R R B G B G R', 'R R B G B G R B', 'R R B G B G R B G', 'B', 'N']
+Expected: (10, ['🔴', '🔴', '🔵', '🟢', '🔵', '🟢', '🔴', '🔵', '🟢', '🟢'])
+Actual: (10, ['🔴', '🔴', '🔵', '🟢', '🔵', '🟢', '🔴', '🔵', '🟢', '🟢'])
+
+Input: ['', 'Y', 'Y G', 'R', 'N']
+Expected: (3, ['🟡', '🟢', '🔴'])
+Actual: (3, ['🟡', '🟢', '🔴'])
+
+Input: ['', 'G', 'G R', 'G R B', 'G R B G', 'G R B G R', 'G R B G R R', 'G R B G R R B', 'G R B G R R B G', 'R', 'N']
+Expected: (9, ['🟢', '🔴', '🔵', '🟢', '🔴', '🔴', '🔵', '🟢', '🟢'])
+Actual: (9, ['🟢', '🔴', '🔵', '🟢', '🔴', '🔴', '🔵', '🟢', '🟢'])
+
+Input: ['', 'B', 'B G', 'B G B', 'B G B G', 'B G B G Y', 'B G B G Y G', 'B G B G Y G R', 'B G B G Y G R R', 'B G B G Y G R R Y', 'R', 'N']
+Expected: (10, ['🔵', '🟢', '🔵', '🟢', '🟡', '🟢', '🔴', '🔴', '🟡', '🟢'])
+Actual: (10, ['🔵', '🟢', '🔵', '🟢', '🟡', '🟢', '🔴', '🔴', '🟡', '🟢'])
+
+Input: ['', 'B', 'N']
+Expected: (1, ['🔴'])
+Actual: (1, ['🔴'])
+
+Input: ['', 'B', 'B G', 'B G B', 'B G B Y', 'B G B Y Y', 'R', 'N']
+Expected: (6, ['🔵', '🟢', '🔵', '🟡', '🟡', '🔴'])
+Actual: (6, ['🔵', '🟢', '🔵', '🟡', '🟡', '🔴'])
+
+Input: ['', 'R', 'B', 'N']
+Expected: (2, ['🔴', '🔵'])
+Actual: (2, ['🔴', '🔵'])
+
+Input: ['', 'R', 'R G', 'R G B', 'R G B Y', 'R G B Y B', 'R G B Y B R', 'R G B Y B R G', 'R G B Y B R G G', 'B', 'N']
+Expected: (9, ['🔴', '🟢', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+Actual: (9, ['🔴', '🟢', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+
+Input: ['', 'B', 'B B', 'B B R', 'B B R G', 'B B R G Y', 'R', 'N']
+Expected: (6, ['🔵', '🔵', '🔴', '🟢', '🟡', '🔵'])
+Actual: (6, ['🔵', '🔵', '🔴', '🟢', '🟡', '🔵'])
+
+Input: ['', 'B', 'B B', 'B B Y', 'R', 'N']
+Expected: (4, ['🔵', '🔵', '🟡', '🔴'])
+Actual: (4, ['🔵', '🔵', '🟡', '🔴'])
+
+Input: ['', 'G', 'G Y', 'R', 'N']
+Expected: (3, ['🟢', '🟡', '🔵'])
+Actual: (3, ['🟢', '🟡', '🔵'])
+
+Input: ['', 'B', 'B R', 'B R Y', 'B R Y R', 'R', 'N']
+Expected: (5, ['🔵', '🔴', '🟡', '🔴', '🟡'])
+Actual: (5, ['🔵', '🔴', '🟡', '🔴', '🟡'])
+
+Input: ['', 'B', 'B Y', 'B Y G', 'R', 'N']
+Expected: (4, ['🔵', '🟡', '🟢', '🟢'])
+Actual: (4, ['🔵', '🟡', '🟢', '🟢'])
+
+Input: ['', 'B', 'B R', 'B R B', 'R', 'N']
+Expected: (4, ['🔵', '🔴', '🔵', '🟡'])
+Actual: (4, ['🔵', '🔴', '🔵', '🟡'])
+
+Input: ['', 'G', 'G R', 'G R G', 'G R G G', 'G R G G Y', 'R', 'N']
+Expected: (6, ['🟢', '🔴', '🟢', '🟢', '🟡', '🟢'])
+Actual: (6, ['🟢', '🔴', '🟢', '🟢', '🟡', '🟢'])
+
+Input: ['', 'B', 'N']
+Expected: (1, ['🔴'])
+Actual: (1, ['🔴'])
+
+Input: ['', 'B', 'B G', 'B G R', 'B G R R', 'R', 'N']
+Expected: (5, ['🔵', '🟢', '🔴', '🔴', '🟡'])
+Actual: (5, ['🔵', '🟢', '🔴', '🔴', '🟡'])
+
+Input: ['', 'G', 'G Y', 'G Y R', 'G Y R Y', 'G Y R Y B', 'R', 'N']
+Expected: (6, ['🟢', '🟡', '🔴', '🟡', '🔵', '🟢'])
+Actual: (6, ['🟢', '🟡', '🔴', '🟡', '🔵', '🟢'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🟡'])
+Actual: (1, ['🟡'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🔵'])
+Actual: (1, ['🔵'])
+
+Input: ['', 'Y', 'Y R', 'Y R G', 'Y R G G', 'Y R G G R', 'R', 'N']
+Expected: (6, ['🟡', '🔴', '🟢', '🟢', '🔴', '🟢'])
+Actual: (6, ['🟡', '🔴', '🟢', '🟢', '🔴', '🟢'])
+
+Input: ['', 'G', 'G Y', 'G Y G', 'G Y G Y', 'G Y G Y G', 'G Y G Y G B', 'G Y G Y G B B', 'G Y G Y G B B Y', 'R', 'N']
+Expected: (9, ['🟢', '🟡', '🟢', '🟡', '🟢', '🔵', '🔵', '🟡', '🟡'])
+Actual: (9, ['🟢', '🟡', '🟢', '🟡', '🟢', '🔵', '🔵', '🟡', '🟡'])
+
+Input: ['', 'G', 'G Y', 'R', 'N']
+Expected: (3, ['🟢', '🟡', '🔴'])
+Actual: (3, ['🟢', '🟡', '🔴'])
+
+Input: ['', 'G', 'G B', 'G B Y', 'G B Y G', 'R', 'N']
+Expected: (5, ['🟢', '🔵', '🟡', '🟢', '🟡'])
+Actual: (5, ['🟢', '🔵', '🟡', '🟢', '🟡'])
+
+Input: ['', 'Y', 'Y B', 'Y B Y', 'Y B Y B', 'Y B Y B R', 'Y B Y B R G', 'Y B Y B R G G', 'R', 'N']
+Expected: (8, ['🟡', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+Actual: (8, ['🟡', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+
+Input: ['', 'G', 'G B', 'G B B', 'R', 'N']
+Expected: (4, ['🟢', '🔵', '🔵', '🔵'])
+Actual: (4, ['🟢', '🔵', '🔵', '🔵'])
+
+Input: ['', 'B', 'N']
+Expected: (1, ['🔴'])
+Actual: (1, ['🔴'])
+
+Input: ['', 'Y', 'Y R', 'Y R Y', 'R', 'N']
+Expected: (4, ['🟡', '🔴', '🟡', '🟡'])
+Actual: (4, ['🟡', '🔴', '🟡', '🟡'])
+
+Input: ['', 'B', 'B Y', 'B Y Y', 'B Y Y Y', 'B Y Y Y B', 'B Y Y Y B B', 'B Y Y Y B B R', 'B Y Y Y B B R R', 'B Y Y Y B B R R Y', 'R', 'N']
+Expected: (10, ['🔵', '🟡', '🟡', '🟡', '🔵', '🔵', '🔴', '🔴', '🟡', '🔵'])
+Actual: (10, ['🔵', '🟡', '🟡', '🟡', '🔵', '🔵', '🔴', '🔴', '🟡', '🔵'])
+
+Input: ['', 'Y', 'Y R', 'R', 'N']
+Expected: (3, ['🟡', '🔴', '🔵'])
+Actual: (3, ['🟡', '🔴', '🔵'])
+
+Input: ['', 'Y', 'R', 'N']
+Expected: (2, ['🟡', '🔵'])
+Actual: (2, ['🟡', '🔵'])
+
+Input: ['', 'G', 'G Y', 'G Y Y', 'G Y Y Y', 'G Y Y Y B', 'G Y Y Y B Y', 'G Y Y Y B Y Y', 'R', 'N']
+Expected: (8, ['🟢', '🟡', '🟡', '🟡', '🔵', '🟡', '🟡', '🟢'])
+Actual: (8, ['🟢', '🟡', '🟡', '🟡', '🔵', '🟡', '🟡', '🟢'])
+
+Input: ['', 'G', 'G Y', 'G Y B', 'R', 'N']
+Expected: (4, ['🟢', '🟡', '🔵', '🟢'])
+Actual: (4, ['🟢', '🟡', '🔵', '🟢'])
+
+Input: ['', 'R', 'R G', 'R G B', 'R G B G', 'R G B G G', 'R G B G G G', 'R G B G G G R', 'B', 'N']
+Expected: (8, ['🔴', '🟢', '🔵', '🟢', '🟢', '🟢', '🔴', '🔵'])
+Actual: (8, ['🔴', '🟢', '🔵', '🟢', '🟢', '🟢', '🔴', '🔵'])
+
+Input: ['', 'B', 'B Y', 'R', 'N']
+Expected: (3, ['🔵', '🟡', '🔵'])
+Actual: (3, ['🔵', '🟡', '🔵'])
+
+Input: ['', 'R', 'R Y', 'R Y Y', 'B', 'N']
+Expected: (4, ['🔴', '🟡', '🟡', '🟢'])
+Actual: (4, ['🔴', '🟡', '🟡', '🟢'])
+
+Input: ['', 'Y', 'Y Y', 'Y Y R', 'Y Y R B', 'Y Y R B Y', 'Y Y R B Y Y', 'Y Y R B Y Y R', 'Y Y R B Y Y R Y', 'R', 'N']
+Expected: (9, ['🟡', '🟡', '🔴', '🔵', '🟡', '🟡', '🔴', '🟡', '🟡'])
+Actual: (9, ['🟡', '🟡', '🔴', '🔵', '🟡', '🟡', '🔴', '🟡', '🟡'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🟢'])
+Actual: (1, ['🟢'])
+
+Input: ['', 'Y', 'Y Y', 'Y Y B', 'Y Y B Y', 'R', 'N']
+Expected: (5, ['🟡', '🟡', '🔵', '🟡', '🔵'])
+Actual: (5, ['🟡', '🟡', '🔵', '🟡', '🔵'])
+
+Input: ['', 'Y', 'Y Y', 'Y Y R', 'Y Y R Y', 'R', 'N']
+Expected: (5, ['🟡', '🟡', '🔴', '🟡', '🟢'])
+Actual: (5, ['🟡', '🟡', '🔴', '🟡', '🟢'])
+
+Input: ['', 'B', 'B Y', 'B Y B', 'B Y B R', 'B Y B R Y', 'B Y B R Y R', 'R', 'N']
+Expected: (7, ['🔵', '🟡', '🔵', '🔴', '🟡', '🔴', '🔴'])
+Actual: (7, ['🔵', '🟡', '🔵', '🔴', '🟡', '🔴', '🔴'])
+
+Input: ['', 'B', 'B Y', 'B Y B', 'B Y B R', 'B Y B R G', 'B Y B R G Y', 'R', 'N']
+Expected: (7, ['🔵', '🟡', '🔵', '🔴', '🟢', '🟡', '🟢'])
+Actual: (7, ['🔵', '🟡', '🔵', '🔴', '🟢', '🟡', '🟢'])
+
+Input: ['', 'Y', 'Y G', 'Y G G', 'R', 'N']
+Expected: (4, ['🟡', '🟢', '🟢', '🟡'])
+Actual: (4, ['🟡', '🟢', '🟢', '🟡'])
+
+Input: ['', 'Y', 'Y G', 'Y G R', 'Y G R Y', 'R', 'N']
+Expected: (5, ['🟡', '🟢', '🔴', '🟡', '🔴'])
+Actual: (5, ['🟡', '🟢', '🔴', '🟡', '🔴'])
+
+Input: ['', 'R', 'R G', 'R G B', 'R G B R', 'R G B R R', 'R G B R R R', 'R G B R R R B', 'R G B R R R B B', 'B', 'N']
+Expected: (9, ['🔴', '🟢', '🔵', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴'])
+Actual: (9, ['🔴', '🟢', '🔵', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴'])
+
+Input: ['', 'B', 'B B', 'B B B', 'B B B Y', 'B B B Y R', 'B B B Y R B', 'B B B Y R B Y', 'B B B Y R B Y G', 'B B B Y R B Y G G', 'R', 'N']
+Expected: (10, ['🔵', '🔵', '🔵', '🟡', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵'])
+Actual: (10, ['🔵', '🔵', '🔵', '🟡', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵'])
+
+Input: ['', 'R', 'R B', 'R B G', 'R B G R', 'R B G R R', 'R B G R R G', 'R B G R R G Y', 'R B G R R G Y Y', 'R B G R R G Y Y B', 'B', 'N']
+Expected: (10, ['🔴', '🔵', '🟢', '🔴', '🔴', '🟢', '🟡', '🟡', '🔵', '🔴'])
+Actual: (10, ['🔴', '🔵', '🟢', '🔴', '🔴', '🟢', '🟡', '🟡', '🔵', '🔴'])
+
+Input: ['', 'B', 'B R', 'B R G', 'B R G R', 'B R G R R', 'B R G R R G', 'B R G R R G Y', 'B R G R R G Y G', 'B R G R R G Y G R', 'R', 'N']
+Expected: (10, ['🔵', '🔴', '🟢', '🔴', '🔴', '🟢', '🟡', '🟢', '🔴', '🟢'])
+Actual: (10, ['🔵', '🔴', '🟢', '🔴', '🔴', '🟢', '🟡', '🟢', '🔴', '🟢'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🟡'])
+Actual: (1, ['🟡'])
+
+Input: ['', 'R', 'R Y', 'R Y G', 'R Y G Y', 'R Y G Y B', 'R Y G Y B Y', 'R Y G Y B Y B', 'B', 'N']
+Expected: (8, ['🔴', '🟡', '🟢', '🟡', '🔵', '🟡', '🔵', '🟢'])
+Actual: (8, ['🔴', '🟡', '🟢', '🟡', '🔵', '🟡', '🔵', '🟢'])
+
+Input: ['', 'Y', 'Y Y', 'Y Y Y', 'Y Y Y G', 'Y Y Y G G', 'Y Y Y G G B', 'Y Y Y G G B R', 'Y Y Y G G B R G', 'Y Y Y G G B R G Y', 'R', 'N']
+Expected: (10, ['🟡', '🟡', '🟡', '🟢', '🟢', '🔵', '🔴', '🟢', '🟡', '🔵'])
+Actual: (10, ['🟡', '🟡', '🟡', '🟢', '🟢', '🔵', '🔴', '🟢', '🟡', '🔵'])
+
+Input: ['', 'Y', 'Y G', 'Y G R', 'Y G R Y', 'Y G R Y G', 'Y G R Y G B', 'Y G R Y G B Y', 'R', 'N']
+Expected: (8, ['🟡', '🟢', '🔴', '🟡', '🟢', '🔵', '🟡', '🔵'])
+Actual: (8, ['🟡', '🟢', '🔴', '🟡', '🟢', '🔵', '🟡', '🔵'])
+
+Input: ['', 'G', 'G G', 'G G G', 'G G G G', 'G G G G R', 'R', 'N']
+Expected: (6, ['🟢', '🟢', '🟢', '🟢', '🔴', '🔵'])
+Actual: (6, ['🟢', '🟢', '🟢', '🟢', '🔴', '🔵'])
+
+Input: ['', 'B', 'R', 'N']
+Expected: (2, ['🔵', '🟡'])
+Actual: (2, ['🔵', '🟡'])
+
+Input: ['', 'B', 'B Y', 'B Y Y', 'B Y Y Y', 'B Y Y Y R', 'B Y Y Y R R', 'B Y Y Y R R G', 'R', 'N']
+Expected: (8, ['🔵', '🟡', '🟡', '🟡', '🔴', '🔴', '🟢', '🔵'])
+Actual: (8, ['🔵', '🟡', '🟡', '🟡', '🔴', '🔴', '🟢', '🔵'])
+
+Input: ['', 'B', 'B G', 'B G G', 'B G G Y', 'B G G Y G', 'B G G Y G Y', 'R', 'N']
+Expected: (7, ['🔵', '🟢', '🟢', '🟡', '🟢', '🟡', '🟢'])
+Actual: (7, ['🔵', '🟢', '🟢', '🟡', '🟢', '🟡', '🟢'])
+
+Input: ['', 'Y', 'Y G', 'Y G G', 'Y G G G', 'Y G G G B', 'R', 'N']
+Expected: (6, ['🟡', '🟢', '🟢', '🟢', '🔵', '🔴'])
+Actual: (6, ['🟡', '🟢', '🟢', '🟢', '🔵', '🔴'])
+
+Input: ['', 'G', 'G R', 'G R B', 'R', 'N']
+Expected: (4, ['🟢', '🔴', '🔵', '🔵'])
+Actual: (4, ['🟢', '🔴', '🔵', '🔵'])
+
+Input: ['', 'R', 'R B', 'Y', 'N']
+Expected: (3, ['🔴', '🔵', '🟢'])
+Actual: (3, ['🔴', '🔵', '🟢'])
+
+Input: ['', 'B', 'N']
+Expected: (1, ['🔴'])
+Actual: (1, ['🔴'])
+
+test_generated_cases (test_r26_t044.TestSimonInvariant) ... ok
+test_ordinary_case (test_r26_t044.TestSimonInvariant) ... ok
+test_smallest_case (test_r26_t044.TestSimonInvariant) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.161s
+
+OK
+
+Status: PASS

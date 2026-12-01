@@ -1,0 +1,2564 @@
+Mutation: round_number += 1 changed to round_number += 2
+
+Expected: tests detect the broken invariant.
+
+
+Input: ['', 'R', 'B', 'N']
+Expected: (2, ['🔴', '🟢'])
+Actual: (4, ['🔴', '🟢'])
+
+Input: ['', 'B', 'B B', 'B B R', 'R', 'N']
+Expected: (4, ['🔵', '🔵', '🔴', '🔴'])
+Actual: (8, ['🔵', '🔵', '🔴', '🔴'])
+
+Input: ['', 'Y', 'Y R', 'Y R R', 'Y R R R', 'Y R R R B', 'Y R R R B B', 'Y R R R B B R', 'Y R R R B B R B', 'Y R R R B B R B Y', 'R', 'N']
+Expected: (10, ['🟡', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴', '🔵', '🟡', '🔵'])
+Actual: (20, ['🟡', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴', '🔵', '🟡', '🔵'])
+
+Input: ['', 'G', 'G R', 'G R B', 'G R B Y', 'G R B Y G', 'G R B Y G G', 'G R B Y G G B', 'R', 'N']
+Expected: (8, ['🟢', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵', '🔵'])
+Actual: (16, ['🟢', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵', '🔵'])
+
+Input: ['', 'R', 'R R', 'R R Y', 'R R Y R', 'R R Y R G', 'B', 'N']
+Expected: (6, ['🔴', '🔴', '🟡', '🔴', '🟢', '🟢'])
+Actual: (12, ['🔴', '🔴', '🟡', '🔴', '🟢', '🟢'])
+
+Input: ['', 'G', 'G R', 'G R Y', 'G R Y R', 'G R Y R Y', 'G R Y R Y R', 'G R Y R Y R G', 'G R Y R Y R G G', 'G R Y R Y R G G B', 'R', 'N']
+Expected: (10, ['🟢', '🔴', '🟡', '🔴', '🟡', '🔴', '🟢', '🟢', '🔵', '🔴'])
+Actual: (20, ['🟢', '🔴', '🟡', '🔴', '🟡', '🔴', '🟢', '🟢', '🔵', '🔴'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🔵'])
+Actual: (2, ['🔵'])
+
+Input: ['', 'R', 'R B', 'R B R', 'R B R Y', 'B', 'N']
+Expected: (5, ['🔴', '🔵', '🔴', '🟡', '🟢'])
+Actual: (10, ['🔴', '🔵', '🔴', '🟡', '🟢'])
+
+Input: ['', 'G', 'G B', 'G B G', 'G B G G', 'G B G G B', 'G B G G B G', 'G B G G B G R', 'R', 'N']
+Expected: (8, ['🟢', '🔵', '🟢', '🟢', '🔵', '🟢', '🔴', '🔵'])
+Actual: (16, ['🟢', '🔵', '🟢', '🟢', '🔵', '🟢', '🔴', '🔵'])
+
+Input: ['', 'B', 'B B', 'B B Y', 'B B Y Y', 'B B Y Y G', 'B B Y Y G B', 'B B Y Y G B G', 'B B Y Y G B G R', 'R', 'N']
+Expected: (9, ['🔵', '🔵', '🟡', '🟡', '🟢', '🔵', '🟢', '🔴', '🔵'])
+Actual: (18, ['🔵', '🔵', '🟡', '🟡', '🟢', '🔵', '🟢', '🔴', '🔵'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🟢'])
+Actual: (2, ['🟢'])
+
+Input: ['', 'G', 'G R', 'G R B', 'G R B G', 'G R B G B', 'G R B G B Y', 'R', 'N']
+Expected: (7, ['🟢', '🔴', '🔵', '🟢', '🔵', '🟡', '🟡'])
+Actual: (14, ['🟢', '🔴', '🔵', '🟢', '🔵', '🟡', '🟡'])
+
+Input: ['', 'B', 'B G', 'B G B', 'B G B B', 'B G B B G', 'B G B B G Y', 'B G B B G Y Y', 'R', 'N']
+Expected: (8, ['🔵', '🟢', '🔵', '🔵', '🟢', '🟡', '🟡', '🟢'])
+Actual: (16, ['🔵', '🟢', '🔵', '🔵', '🟢', '🟡', '🟡', '🟢'])
+
+Input: ['', 'B', 'B Y', 'B Y R', 'R', 'N']
+Expected: (4, ['🔵', '🟡', '🔴', '🔴'])
+Actual: (8, ['🔵', '🟡', '🔴', '🔴'])
+
+Input: ['', 'B', 'R', 'N']
+Expected: (2, ['🔵', '🔵'])
+Actual: (4, ['🔵', '🔵'])
+
+Input: ['', 'R', 'R Y', 'R Y Y', 'R Y Y Y', 'R Y Y Y G', 'R Y Y Y G R', 'B', 'N']
+Expected: (7, ['🔴', '🟡', '🟡', '🟡', '🟢', '🔴', '🔴'])
+Actual: (14, ['🔴', '🟡', '🟡', '🟡', '🟢', '🔴', '🔴'])
+
+Input: ['', 'G', 'G G', 'G G R', 'G G R G', 'G G R G Y', 'G G R G Y B', 'G G R G Y B Y', 'G G R G Y B Y R', 'R', 'N']
+Expected: (9, ['🟢', '🟢', '🔴', '🟢', '🟡', '🔵', '🟡', '🔴', '🟢'])
+Actual: (18, ['🟢', '🟢', '🔴', '🟢', '🟡', '🔵', '🟡', '🔴', '🟢'])
+
+Input: ['', 'B', 'B R', 'B R G', 'B R G B', 'B R G B B', 'B R G B B G', 'B R G B B G B', 'B R G B B G B R', 'R', 'N']
+Expected: (9, ['🔵', '🔴', '🟢', '🔵', '🔵', '🟢', '🔵', '🔴', '🟢'])
+Actual: (18, ['🔵', '🔴', '🟢', '🔵', '🔵', '🟢', '🔵', '🔴', '🟢'])
+
+Input: ['', 'R', 'R R', 'R R G', 'R R G G', 'R R G G B', 'R R G G B R', 'R R G G B R B', 'B', 'N']
+Expected: (8, ['🔴', '🔴', '🟢', '🟢', '🔵', '🔴', '🔵', '🔴'])
+Actual: (16, ['🔴', '🔴', '🟢', '🟢', '🔵', '🔴', '🔵', '🔴'])
+
+Input: ['', 'Y', 'R', 'N']
+Expected: (2, ['🟡', '🔴'])
+Actual: (4, ['🟡', '🔴'])
+
+Input: ['', 'B', 'B B', 'B B Y', 'B B Y B', 'B B Y B G', 'B B Y B G Y', 'B B Y B G Y B', 'B B Y B G Y B B', 'R', 'N']
+Expected: (9, ['🔵', '🔵', '🟡', '🔵', '🟢', '🟡', '🔵', '🔵', '🟢'])
+Actual: (18, ['🔵', '🔵', '🟡', '🔵', '🟢', '🟡', '🔵', '🔵', '🟢'])
+
+Input: ['', 'G', 'G Y', 'G Y Y', 'G Y Y R', 'G Y Y R B', 'G Y Y R B B', 'R', 'N']
+Expected: (7, ['🟢', '🟡', '🟡', '🔴', '🔵', '🔵', '🔴'])
+Actual: (14, ['🟢', '🟡', '🟡', '🔴', '🔵', '🔵', '🔴'])
+
+Input: ['', 'R', 'R B', 'R B B', 'R B B R', 'R B B R R', 'B', 'N']
+Expected: (6, ['🔴', '🔵', '🔵', '🔴', '🔴', '🔴'])
+Actual: (12, ['🔴', '🔵', '🔵', '🔴', '🔴', '🔴'])
+
+Input: ['', 'R', 'R R', 'R R G', 'B', 'N']
+Expected: (4, ['🔴', '🔴', '🟢', '🔴'])
+Actual: (8, ['🔴', '🔴', '🟢', '🔴'])
+
+Input: ['', 'B', 'B G', 'B G Y', 'B G Y B', 'B G Y B B', 'B G Y B B Y', 'B G Y B B Y B', 'B G Y B B Y B Y', 'R', 'N']
+Expected: (9, ['🔵', '🟢', '🟡', '🔵', '🔵', '🟡', '🔵', '🟡', '🟡'])
+Actual: (18, ['🔵', '🟢', '🟡', '🔵', '🔵', '🟡', '🔵', '🟡', '🟡'])
+
+Input: ['', 'R', 'R R', 'R R Y', 'B', 'N']
+Expected: (4, ['🔴', '🔴', '🟡', '🟢'])
+Actual: (8, ['🔴', '🔴', '🟡', '🟢'])
+
+Input: ['', 'Y', 'Y Y', 'Y Y R', 'Y Y R R', 'Y Y R R R', 'Y Y R R R Y', 'R', 'N']
+Expected: (7, ['🟡', '🟡', '🔴', '🔴', '🔴', '🟡', '🟢'])
+Actual: (14, ['🟡', '🟡', '🔴', '🔴', '🔴', '🟡', '🟢'])
+
+Input: ['', 'B', 'R', 'N']
+Expected: (2, ['🔵', '🔵'])
+Actual: (4, ['🔵', '🔵'])
+
+Input: ['', 'Y', 'Y B', 'Y B Y', 'R', 'N']
+Expected: (4, ['🟡', '🔵', '🟡', '🔵'])
+Actual: (8, ['🟡', '🔵', '🟡', '🔵'])
+
+Input: ['', 'Y', 'Y B', 'Y B R', 'Y B R Y', 'R', 'N']
+Expected: (5, ['🟡', '🔵', '🔴', '🟡', '🔴'])
+Actual: (10, ['🟡', '🔵', '🔴', '🟡', '🔴'])
+
+Input: ['', 'B', 'N']
+Expected: (1, ['🔴'])
+Actual: (2, ['🔴'])
+
+Input: ['', 'B', 'R', 'N']
+Expected: (2, ['🔵', '🔵'])
+Actual: (4, ['🔵', '🔵'])
+
+Input: ['', 'Y', 'Y Y', 'Y Y B', 'Y Y B Y', 'Y Y B Y R', 'Y Y B Y R B', 'R', 'N']
+Expected: (7, ['🟡', '🟡', '🔵', '🟡', '🔴', '🔵', '🟡'])
+Actual: (14, ['🟡', '🟡', '🔵', '🟡', '🔴', '🔵', '🟡'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🟡'])
+Actual: (2, ['🟡'])
+
+Input: ['', 'Y', 'Y G', 'Y G Y', 'Y G Y Y', 'R', 'N']
+Expected: (5, ['🟡', '🟢', '🟡', '🟡', '🔵'])
+Actual: (10, ['🟡', '🟢', '🟡', '🟡', '🔵'])
+
+Input: ['', 'G', 'G B', 'G B R', 'R', 'N']
+Expected: (4, ['🟢', '🔵', '🔴', '🔴'])
+Actual: (8, ['🟢', '🔵', '🔴', '🔴'])
+
+Input: ['', 'R', 'R R', 'R R Y', 'R R Y B', 'R R Y B R', 'B', 'N']
+Expected: (6, ['🔴', '🔴', '🟡', '🔵', '🔴', '🔴'])
+Actual: (12, ['🔴', '🔴', '🟡', '🔵', '🔴', '🔴'])
+
+Input: ['', 'R', 'R R', 'B', 'N']
+Expected: (3, ['🔴', '🔴', '🔵'])
+Actual: (6, ['🔴', '🔴', '🔵'])
+
+Input: ['', 'R', 'R B', 'R B R', 'R B R R', 'R B R R Y', 'R B R R Y G', 'B', 'N']
+Expected: (7, ['🔴', '🔵', '🔴', '🔴', '🟡', '🟢', '🟢'])
+Actual: (14, ['🔴', '🔵', '🔴', '🔴', '🟡', '🟢', '🟢'])
+
+Input: ['', 'G', 'G B', 'G B G', 'R', 'N']
+Expected: (4, ['🟢', '🔵', '🟢', '🟡'])
+Actual: (8, ['🟢', '🔵', '🟢', '🟡'])
+
+Input: ['', 'G', 'G Y', 'R', 'N']
+Expected: (3, ['🟢', '🟡', '🟢'])
+Actual: (6, ['🟢', '🟡', '🟢'])
+
+Input: ['', 'R', 'B', 'N']
+Expected: (2, ['🔴', '🟡'])
+Actual: (4, ['🔴', '🟡'])
+
+Input: ['', 'R', 'R R', 'R R B', 'R R B G', 'R R B G B', 'R R B G B G', 'R R B G B G R', 'R R B G B G R B', 'R R B G B G R B G', 'B', 'N']
+Expected: (10, ['🔴', '🔴', '🔵', '🟢', '🔵', '🟢', '🔴', '🔵', '🟢', '🟢'])
+Actual: (20, ['🔴', '🔴', '🔵', '🟢', '🔵', '🟢', '🔴', '🔵', '🟢', '🟢'])
+
+Input: ['', 'Y', 'Y G', 'R', 'N']
+Expected: (3, ['🟡', '🟢', '🔴'])
+Actual: (6, ['🟡', '🟢', '🔴'])
+
+Input: ['', 'G', 'G R', 'G R B', 'G R B G', 'G R B G R', 'G R B G R R', 'G R B G R R B', 'G R B G R R B G', 'R', 'N']
+Expected: (9, ['🟢', '🔴', '🔵', '🟢', '🔴', '🔴', '🔵', '🟢', '🟢'])
+Actual: (18, ['🟢', '🔴', '🔵', '🟢', '🔴', '🔴', '🔵', '🟢', '🟢'])
+
+Input: ['', 'B', 'B G', 'B G B', 'B G B G', 'B G B G Y', 'B G B G Y G', 'B G B G Y G R', 'B G B G Y G R R', 'B G B G Y G R R Y', 'R', 'N']
+Expected: (10, ['🔵', '🟢', '🔵', '🟢', '🟡', '🟢', '🔴', '🔴', '🟡', '🟢'])
+Actual: (20, ['🔵', '🟢', '🔵', '🟢', '🟡', '🟢', '🔴', '🔴', '🟡', '🟢'])
+
+Input: ['', 'B', 'N']
+Expected: (1, ['🔴'])
+Actual: (2, ['🔴'])
+
+Input: ['', 'B', 'B G', 'B G B', 'B G B Y', 'B G B Y Y', 'R', 'N']
+Expected: (6, ['🔵', '🟢', '🔵', '🟡', '🟡', '🔴'])
+Actual: (12, ['🔵', '🟢', '🔵', '🟡', '🟡', '🔴'])
+
+Input: ['', 'R', 'B', 'N']
+Expected: (2, ['🔴', '🔵'])
+Actual: (4, ['🔴', '🔵'])
+
+Input: ['', 'R', 'R G', 'R G B', 'R G B Y', 'R G B Y B', 'R G B Y B R', 'R G B Y B R G', 'R G B Y B R G G', 'B', 'N']
+Expected: (9, ['🔴', '🟢', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+Actual: (18, ['🔴', '🟢', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+
+Input: ['', 'B', 'B B', 'B B R', 'B B R G', 'B B R G Y', 'R', 'N']
+Expected: (6, ['🔵', '🔵', '🔴', '🟢', '🟡', '🔵'])
+Actual: (12, ['🔵', '🔵', '🔴', '🟢', '🟡', '🔵'])
+
+Input: ['', 'B', 'B B', 'B B Y', 'R', 'N']
+Expected: (4, ['🔵', '🔵', '🟡', '🔴'])
+Actual: (8, ['🔵', '🔵', '🟡', '🔴'])
+
+Input: ['', 'G', 'G Y', 'R', 'N']
+Expected: (3, ['🟢', '🟡', '🔵'])
+Actual: (6, ['🟢', '🟡', '🔵'])
+
+Input: ['', 'B', 'B R', 'B R Y', 'B R Y R', 'R', 'N']
+Expected: (5, ['🔵', '🔴', '🟡', '🔴', '🟡'])
+Actual: (10, ['🔵', '🔴', '🟡', '🔴', '🟡'])
+
+Input: ['', 'B', 'B Y', 'B Y G', 'R', 'N']
+Expected: (4, ['🔵', '🟡', '🟢', '🟢'])
+Actual: (8, ['🔵', '🟡', '🟢', '🟢'])
+
+Input: ['', 'B', 'B R', 'B R B', 'R', 'N']
+Expected: (4, ['🔵', '🔴', '🔵', '🟡'])
+Actual: (8, ['🔵', '🔴', '🔵', '🟡'])
+
+Input: ['', 'G', 'G R', 'G R G', 'G R G G', 'G R G G Y', 'R', 'N']
+Expected: (6, ['🟢', '🔴', '🟢', '🟢', '🟡', '🟢'])
+Actual: (12, ['🟢', '🔴', '🟢', '🟢', '🟡', '🟢'])
+
+Input: ['', 'B', 'N']
+Expected: (1, ['🔴'])
+Actual: (2, ['🔴'])
+
+Input: ['', 'B', 'B G', 'B G R', 'B G R R', 'R', 'N']
+Expected: (5, ['🔵', '🟢', '🔴', '🔴', '🟡'])
+Actual: (10, ['🔵', '🟢', '🔴', '🔴', '🟡'])
+
+Input: ['', 'G', 'G Y', 'G Y R', 'G Y R Y', 'G Y R Y B', 'R', 'N']
+Expected: (6, ['🟢', '🟡', '🔴', '🟡', '🔵', '🟢'])
+Actual: (12, ['🟢', '🟡', '🔴', '🟡', '🔵', '🟢'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🟡'])
+Actual: (2, ['🟡'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🔵'])
+Actual: (2, ['🔵'])
+
+Input: ['', 'Y', 'Y R', 'Y R G', 'Y R G G', 'Y R G G R', 'R', 'N']
+Expected: (6, ['🟡', '🔴', '🟢', '🟢', '🔴', '🟢'])
+Actual: (12, ['🟡', '🔴', '🟢', '🟢', '🔴', '🟢'])
+
+Input: ['', 'G', 'G Y', 'G Y G', 'G Y G Y', 'G Y G Y G', 'G Y G Y G B', 'G Y G Y G B B', 'G Y G Y G B B Y', 'R', 'N']
+Expected: (9, ['🟢', '🟡', '🟢', '🟡', '🟢', '🔵', '🔵', '🟡', '🟡'])
+Actual: (18, ['🟢', '🟡', '🟢', '🟡', '🟢', '🔵', '🔵', '🟡', '🟡'])
+
+Input: ['', 'G', 'G Y', 'R', 'N']
+Expected: (3, ['🟢', '🟡', '🔴'])
+Actual: (6, ['🟢', '🟡', '🔴'])
+
+Input: ['', 'G', 'G B', 'G B Y', 'G B Y G', 'R', 'N']
+Expected: (5, ['🟢', '🔵', '🟡', '🟢', '🟡'])
+Actual: (10, ['🟢', '🔵', '🟡', '🟢', '🟡'])
+
+Input: ['', 'Y', 'Y B', 'Y B Y', 'Y B Y B', 'Y B Y B R', 'Y B Y B R G', 'Y B Y B R G G', 'R', 'N']
+Expected: (8, ['🟡', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+Actual: (16, ['🟡', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+
+Input: ['', 'G', 'G B', 'G B B', 'R', 'N']
+Expected: (4, ['🟢', '🔵', '🔵', '🔵'])
+Actual: (8, ['🟢', '🔵', '🔵', '🔵'])
+
+Input: ['', 'B', 'N']
+Expected: (1, ['🔴'])
+Actual: (2, ['🔴'])
+
+Input: ['', 'Y', 'Y R', 'Y R Y', 'R', 'N']
+Expected: (4, ['🟡', '🔴', '🟡', '🟡'])
+Actual: (8, ['🟡', '🔴', '🟡', '🟡'])
+
+Input: ['', 'B', 'B Y', 'B Y Y', 'B Y Y Y', 'B Y Y Y B', 'B Y Y Y B B', 'B Y Y Y B B R', 'B Y Y Y B B R R', 'B Y Y Y B B R R Y', 'R', 'N']
+Expected: (10, ['🔵', '🟡', '🟡', '🟡', '🔵', '🔵', '🔴', '🔴', '🟡', '🔵'])
+Actual: (20, ['🔵', '🟡', '🟡', '🟡', '🔵', '🔵', '🔴', '🔴', '🟡', '🔵'])
+
+Input: ['', 'Y', 'Y R', 'R', 'N']
+Expected: (3, ['🟡', '🔴', '🔵'])
+Actual: (6, ['🟡', '🔴', '🔵'])
+
+Input: ['', 'Y', 'R', 'N']
+Expected: (2, ['🟡', '🔵'])
+Actual: (4, ['🟡', '🔵'])
+
+Input: ['', 'G', 'G Y', 'G Y Y', 'G Y Y Y', 'G Y Y Y B', 'G Y Y Y B Y', 'G Y Y Y B Y Y', 'R', 'N']
+Expected: (8, ['🟢', '🟡', '🟡', '🟡', '🔵', '🟡', '🟡', '🟢'])
+Actual: (16, ['🟢', '🟡', '🟡', '🟡', '🔵', '🟡', '🟡', '🟢'])
+
+Input: ['', 'G', 'G Y', 'G Y B', 'R', 'N']
+Expected: (4, ['🟢', '🟡', '🔵', '🟢'])
+Actual: (8, ['🟢', '🟡', '🔵', '🟢'])
+
+Input: ['', 'R', 'R G', 'R G B', 'R G B G', 'R G B G G', 'R G B G G G', 'R G B G G G R', 'B', 'N']
+Expected: (8, ['🔴', '🟢', '🔵', '🟢', '🟢', '🟢', '🔴', '🔵'])
+Actual: (16, ['🔴', '🟢', '🔵', '🟢', '🟢', '🟢', '🔴', '🔵'])
+
+Input: ['', 'B', 'B Y', 'R', 'N']
+Expected: (3, ['🔵', '🟡', '🔵'])
+Actual: (6, ['🔵', '🟡', '🔵'])
+
+Input: ['', 'R', 'R Y', 'R Y Y', 'B', 'N']
+Expected: (4, ['🔴', '🟡', '🟡', '🟢'])
+Actual: (8, ['🔴', '🟡', '🟡', '🟢'])
+
+Input: ['', 'Y', 'Y Y', 'Y Y R', 'Y Y R B', 'Y Y R B Y', 'Y Y R B Y Y', 'Y Y R B Y Y R', 'Y Y R B Y Y R Y', 'R', 'N']
+Expected: (9, ['🟡', '🟡', '🔴', '🔵', '🟡', '🟡', '🔴', '🟡', '🟡'])
+Actual: (18, ['🟡', '🟡', '🔴', '🔵', '🟡', '🟡', '🔴', '🟡', '🟡'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🟢'])
+Actual: (2, ['🟢'])
+
+Input: ['', 'Y', 'Y Y', 'Y Y B', 'Y Y B Y', 'R', 'N']
+Expected: (5, ['🟡', '🟡', '🔵', '🟡', '🔵'])
+Actual: (10, ['🟡', '🟡', '🔵', '🟡', '🔵'])
+
+Input: ['', 'Y', 'Y Y', 'Y Y R', 'Y Y R Y', 'R', 'N']
+Expected: (5, ['🟡', '🟡', '🔴', '🟡', '🟢'])
+Actual: (10, ['🟡', '🟡', '🔴', '🟡', '🟢'])
+
+Input: ['', 'B', 'B Y', 'B Y B', 'B Y B R', 'B Y B R Y', 'B Y B R Y R', 'R', 'N']
+Expected: (7, ['🔵', '🟡', '🔵', '🔴', '🟡', '🔴', '🔴'])
+Actual: (14, ['🔵', '🟡', '🔵', '🔴', '🟡', '🔴', '🔴'])
+
+Input: ['', 'B', 'B Y', 'B Y B', 'B Y B R', 'B Y B R G', 'B Y B R G Y', 'R', 'N']
+Expected: (7, ['🔵', '🟡', '🔵', '🔴', '🟢', '🟡', '🟢'])
+Actual: (14, ['🔵', '🟡', '🔵', '🔴', '🟢', '🟡', '🟢'])
+
+Input: ['', 'Y', 'Y G', 'Y G G', 'R', 'N']
+Expected: (4, ['🟡', '🟢', '🟢', '🟡'])
+Actual: (8, ['🟡', '🟢', '🟢', '🟡'])
+
+Input: ['', 'Y', 'Y G', 'Y G R', 'Y G R Y', 'R', 'N']
+Expected: (5, ['🟡', '🟢', '🔴', '🟡', '🔴'])
+Actual: (10, ['🟡', '🟢', '🔴', '🟡', '🔴'])
+
+Input: ['', 'R', 'R G', 'R G B', 'R G B R', 'R G B R R', 'R G B R R R', 'R G B R R R B', 'R G B R R R B B', 'B', 'N']
+Expected: (9, ['🔴', '🟢', '🔵', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴'])
+Actual: (18, ['🔴', '🟢', '🔵', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴'])
+
+Input: ['', 'B', 'B B', 'B B B', 'B B B Y', 'B B B Y R', 'B B B Y R B', 'B B B Y R B Y', 'B B B Y R B Y G', 'B B B Y R B Y G G', 'R', 'N']
+Expected: (10, ['🔵', '🔵', '🔵', '🟡', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵'])
+Actual: (20, ['🔵', '🔵', '🔵', '🟡', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵'])
+
+Input: ['', 'R', 'R B', 'R B G', 'R B G R', 'R B G R R', 'R B G R R G', 'R B G R R G Y', 'R B G R R G Y Y', 'R B G R R G Y Y B', 'B', 'N']
+Expected: (10, ['🔴', '🔵', '🟢', '🔴', '🔴', '🟢', '🟡', '🟡', '🔵', '🔴'])
+Actual: (20, ['🔴', '🔵', '🟢', '🔴', '🔴', '🟢', '🟡', '🟡', '🔵', '🔴'])
+
+Input: ['', 'B', 'B R', 'B R G', 'B R G R', 'B R G R R', 'B R G R R G', 'B R G R R G Y', 'B R G R R G Y G', 'B R G R R G Y G R', 'R', 'N']
+Expected: (10, ['🔵', '🔴', '🟢', '🔴', '🔴', '🟢', '🟡', '🟢', '🔴', '🟢'])
+Actual: (20, ['🔵', '🔴', '🟢', '🔴', '🔴', '🟢', '🟡', '🟢', '🔴', '🟢'])
+
+Input: ['', 'R', 'N']
+Expected: (1, ['🟡'])
+Actual: (2, ['🟡'])
+
+Input: ['', 'R', 'R Y', 'R Y G', 'R Y G Y', 'R Y G Y B', 'R Y G Y B Y', 'R Y G Y B Y B', 'B', 'N']
+Expected: (8, ['🔴', '🟡', '🟢', '🟡', '🔵', '🟡', '🔵', '🟢'])
+Actual: (16, ['🔴', '🟡', '🟢', '🟡', '🔵', '🟡', '🔵', '🟢'])
+
+Input: ['', 'Y', 'Y Y', 'Y Y Y', 'Y Y Y G', 'Y Y Y G G', 'Y Y Y G G B', 'Y Y Y G G B R', 'Y Y Y G G B R G', 'Y Y Y G G B R G Y', 'R', 'N']
+Expected: (10, ['🟡', '🟡', '🟡', '🟢', '🟢', '🔵', '🔴', '🟢', '🟡', '🔵'])
+Actual: (20, ['🟡', '🟡', '🟡', '🟢', '🟢', '🔵', '🔴', '🟢', '🟡', '🔵'])
+
+Input: ['', 'Y', 'Y G', 'Y G R', 'Y G R Y', 'Y G R Y G', 'Y G R Y G B', 'Y G R Y G B Y', 'R', 'N']
+Expected: (8, ['🟡', '🟢', '🔴', '🟡', '🟢', '🔵', '🟡', '🔵'])
+Actual: (16, ['🟡', '🟢', '🔴', '🟡', '🟢', '🔵', '🟡', '🔵'])
+
+Input: ['', 'G', 'G G', 'G G G', 'G G G G', 'G G G G R', 'R', 'N']
+Expected: (6, ['🟢', '🟢', '🟢', '🟢', '🔴', '🔵'])
+Actual: (12, ['🟢', '🟢', '🟢', '🟢', '🔴', '🔵'])
+
+Input: ['', 'B', 'R', 'N']
+Expected: (2, ['🔵', '🟡'])
+Actual: (4, ['🔵', '🟡'])
+
+Input: ['', 'B', 'B Y', 'B Y Y', 'B Y Y Y', 'B Y Y Y R', 'B Y Y Y R R', 'B Y Y Y R R G', 'R', 'N']
+Expected: (8, ['🔵', '🟡', '🟡', '🟡', '🔴', '🔴', '🟢', '🔵'])
+Actual: (16, ['🔵', '🟡', '🟡', '🟡', '🔴', '🔴', '🟢', '🔵'])
+
+Input: ['', 'B', 'B G', 'B G G', 'B G G Y', 'B G G Y G', 'B G G Y G Y', 'R', 'N']
+Expected: (7, ['🔵', '🟢', '🟢', '🟡', '🟢', '🟡', '🟢'])
+Actual: (14, ['🔵', '🟢', '🟢', '🟡', '🟢', '🟡', '🟢'])
+
+Input: ['', 'Y', 'Y G', 'Y G G', 'Y G G G', 'Y G G G B', 'R', 'N']
+Expected: (6, ['🟡', '🟢', '🟢', '🟢', '🔵', '🔴'])
+Actual: (12, ['🟡', '🟢', '🟢', '🟢', '🔵', '🔴'])
+
+Input: ['', 'G', 'G R', 'G R B', 'R', 'N']
+Expected: (4, ['🟢', '🔴', '🔵', '🔵'])
+Actual: (8, ['🟢', '🔴', '🔵', '🔵'])
+
+Input: ['', 'R', 'R B', 'Y', 'N']
+Expected: (3, ['🔴', '🔵', '🟢'])
+Actual: (6, ['🔴', '🔵', '🟢'])
+
+Input: ['', 'B', 'N']
+Expected: (1, ['🔴'])
+Actual: (2, ['🔴'])
+
+test_generated_cases (test_r26_t044.TestSimonInvariant) ... test_ordinary_case (test_r26_t044.TestSimonInvariant) ... FAIL
+test_smallest_case (test_r26_t044.TestSimonInvariant) ... FAIL
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (4, ['🔴', '🟢']) != (2, ['🔴', '🟢'])
+
+First differing element 0:
+4
+2
+
+- (4, ['🔴', '🟢'])
+?  ^
+
++ (2, ['🔴', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🔵', '🔵', '🔴', '🔴']) != (4, ['🔵', '🔵', '🔴', '🔴'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🔵', '🔵', '🔴', '🔴'])
+?  ^
+
++ (4, ['🔵', '🔵', '🔴', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (20, ['🟡', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴', '🔵', '🟡', '🔵']) != (10, ['🟡', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴', '🔵', '🟡', '🔵'])
+
+First differing element 0:
+20
+10
+
+- (20, ['🟡', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴', '🔵', '🟡', '🔵'])
+?  ^
+
++ (10, ['🟡', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴', '🔵', '🟡', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (16, ['🟢', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵', '🔵']) != (8, ['🟢', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵', '🔵'])
+
+First differing element 0:
+16
+8
+
+- (16, ['🟢', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵', '🔵'])
+?  ^^
+
++ (8, ['🟢', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (12, ['🔴', '🔴', '🟡', '🔴', '🟢', '🟢']) != (6, ['🔴', '🔴', '🟡', '🔴', '🟢', '🟢'])
+
+First differing element 0:
+12
+6
+
+- (12, ['🔴', '🔴', '🟡', '🔴', '🟢', '🟢'])
+?  ^^
+
++ (6, ['🔴', '🔴', '🟡', '🔴', '🟢', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (20, ['🟢', '🔴', '🟡', '🔴', '🟡', '🔴', '🟢', '🟢', '🔵', '🔴']) != (10, ['🟢', '🔴', '🟡', '🔴', '🟡', '🔴', '🟢', '🟢', '🔵', '🔴'])
+
+First differing element 0:
+20
+10
+
+- (20, ['🟢', '🔴', '🟡', '🔴', '🟡', '🔴', '🟢', '🟢', '🔵', '🔴'])
+?  ^
+
++ (10, ['🟢', '🔴', '🟡', '🔴', '🟡', '🔴', '🟢', '🟢', '🔵', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (2, ['🔵']) != (1, ['🔵'])
+
+First differing element 0:
+2
+1
+
+- (2, ['🔵'])
+?  ^
+
++ (1, ['🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (10, ['🔴', '🔵', '🔴', '🟡', '🟢']) != (5, ['🔴', '🔵', '🔴', '🟡', '🟢'])
+
+First differing element 0:
+10
+5
+
+- (10, ['🔴', '🔵', '🔴', '🟡', '🟢'])
+?  ^^
+
++ (5, ['🔴', '🔵', '🔴', '🟡', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (16, ['🟢', '🔵', '🟢', '🟢', '🔵', '🟢', '🔴', '🔵']) != (8, ['🟢', '🔵', '🟢', '🟢', '🔵', '🟢', '🔴', '🔵'])
+
+First differing element 0:
+16
+8
+
+- (16, ['🟢', '🔵', '🟢', '🟢', '🔵', '🟢', '🔴', '🔵'])
+?  ^^
+
++ (8, ['🟢', '🔵', '🟢', '🟢', '🔵', '🟢', '🔴', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (18, ['🔵', '🔵', '🟡', '🟡', '🟢', '🔵', '🟢', '🔴', '🔵']) != (9, ['🔵', '🔵', '🟡', '🟡', '🟢', '🔵', '🟢', '🔴', '🔵'])
+
+First differing element 0:
+18
+9
+
+- (18, ['🔵', '🔵', '🟡', '🟡', '🟢', '🔵', '🟢', '🔴', '🔵'])
+?  ^^
+
++ (9, ['🔵', '🔵', '🟡', '🟡', '🟢', '🔵', '🟢', '🔴', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (2, ['🟢']) != (1, ['🟢'])
+
+First differing element 0:
+2
+1
+
+- (2, ['🟢'])
+?  ^
+
++ (1, ['🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (14, ['🟢', '🔴', '🔵', '🟢', '🔵', '🟡', '🟡']) != (7, ['🟢', '🔴', '🔵', '🟢', '🔵', '🟡', '🟡'])
+
+First differing element 0:
+14
+7
+
+- (14, ['🟢', '🔴', '🔵', '🟢', '🔵', '🟡', '🟡'])
+?  ^^
+
++ (7, ['🟢', '🔴', '🔵', '🟢', '🔵', '🟡', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (16, ['🔵', '🟢', '🔵', '🔵', '🟢', '🟡', '🟡', '🟢']) != (8, ['🔵', '🟢', '🔵', '🔵', '🟢', '🟡', '🟡', '🟢'])
+
+First differing element 0:
+16
+8
+
+- (16, ['🔵', '🟢', '🔵', '🔵', '🟢', '🟡', '🟡', '🟢'])
+?  ^^
+
++ (8, ['🔵', '🟢', '🔵', '🔵', '🟢', '🟡', '🟡', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🔵', '🟡', '🔴', '🔴']) != (4, ['🔵', '🟡', '🔴', '🔴'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🔵', '🟡', '🔴', '🔴'])
+?  ^
+
++ (4, ['🔵', '🟡', '🔴', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (4, ['🔵', '🔵']) != (2, ['🔵', '🔵'])
+
+First differing element 0:
+4
+2
+
+- (4, ['🔵', '🔵'])
+?  ^
+
++ (2, ['🔵', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=15)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (14, ['🔴', '🟡', '🟡', '🟡', '🟢', '🔴', '🔴']) != (7, ['🔴', '🟡', '🟡', '🟡', '🟢', '🔴', '🔴'])
+
+First differing element 0:
+14
+7
+
+- (14, ['🔴', '🟡', '🟡', '🟡', '🟢', '🔴', '🔴'])
+?  ^^
+
++ (7, ['🔴', '🟡', '🟡', '🟡', '🟢', '🔴', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (18, ['🟢', '🟢', '🔴', '🟢', '🟡', '🔵', '🟡', '🔴', '🟢']) != (9, ['🟢', '🟢', '🔴', '🟢', '🟡', '🔵', '🟡', '🔴', '🟢'])
+
+First differing element 0:
+18
+9
+
+- (18, ['🟢', '🟢', '🔴', '🟢', '🟡', '🔵', '🟡', '🔴', '🟢'])
+?  ^^
+
++ (9, ['🟢', '🟢', '🔴', '🟢', '🟡', '🔵', '🟡', '🔴', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=17)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (18, ['🔵', '🔴', '🟢', '🔵', '🔵', '🟢', '🔵', '🔴', '🟢']) != (9, ['🔵', '🔴', '🟢', '🔵', '🔵', '🟢', '🔵', '🔴', '🟢'])
+
+First differing element 0:
+18
+9
+
+- (18, ['🔵', '🔴', '🟢', '🔵', '🔵', '🟢', '🔵', '🔴', '🟢'])
+?  ^^
+
++ (9, ['🔵', '🔴', '🟢', '🔵', '🔵', '🟢', '🔵', '🔴', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=18)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (16, ['🔴', '🔴', '🟢', '🟢', '🔵', '🔴', '🔵', '🔴']) != (8, ['🔴', '🔴', '🟢', '🟢', '🔵', '🔴', '🔵', '🔴'])
+
+First differing element 0:
+16
+8
+
+- (16, ['🔴', '🔴', '🟢', '🟢', '🔵', '🔴', '🔵', '🔴'])
+?  ^^
+
++ (8, ['🔴', '🔴', '🟢', '🟢', '🔵', '🔴', '🔵', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=19)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (4, ['🟡', '🔴']) != (2, ['🟡', '🔴'])
+
+First differing element 0:
+4
+2
+
+- (4, ['🟡', '🔴'])
+?  ^
+
++ (2, ['🟡', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (18, ['🔵', '🔵', '🟡', '🔵', '🟢', '🟡', '🔵', '🔵', '🟢']) != (9, ['🔵', '🔵', '🟡', '🔵', '🟢', '🟡', '🔵', '🔵', '🟢'])
+
+First differing element 0:
+18
+9
+
+- (18, ['🔵', '🔵', '🟡', '🔵', '🟢', '🟡', '🔵', '🔵', '🟢'])
+?  ^^
+
++ (9, ['🔵', '🔵', '🟡', '🔵', '🟢', '🟡', '🔵', '🔵', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=21)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (14, ['🟢', '🟡', '🟡', '🔴', '🔵', '🔵', '🔴']) != (7, ['🟢', '🟡', '🟡', '🔴', '🔵', '🔵', '🔴'])
+
+First differing element 0:
+14
+7
+
+- (14, ['🟢', '🟡', '🟡', '🔴', '🔵', '🔵', '🔴'])
+?  ^^
+
++ (7, ['🟢', '🟡', '🟡', '🔴', '🔵', '🔵', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=22)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (12, ['🔴', '🔵', '🔵', '🔴', '🔴', '🔴']) != (6, ['🔴', '🔵', '🔵', '🔴', '🔴', '🔴'])
+
+First differing element 0:
+12
+6
+
+- (12, ['🔴', '🔵', '🔵', '🔴', '🔴', '🔴'])
+?  ^^
+
++ (6, ['🔴', '🔵', '🔵', '🔴', '🔴', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=23)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🔴', '🔴', '🟢', '🔴']) != (4, ['🔴', '🔴', '🟢', '🔴'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🔴', '🔴', '🟢', '🔴'])
+?  ^
+
++ (4, ['🔴', '🔴', '🟢', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=24)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (18, ['🔵', '🟢', '🟡', '🔵', '🔵', '🟡', '🔵', '🟡', '🟡']) != (9, ['🔵', '🟢', '🟡', '🔵', '🔵', '🟡', '🔵', '🟡', '🟡'])
+
+First differing element 0:
+18
+9
+
+- (18, ['🔵', '🟢', '🟡', '🔵', '🔵', '🟡', '🔵', '🟡', '🟡'])
+?  ^^
+
++ (9, ['🔵', '🟢', '🟡', '🔵', '🔵', '🟡', '🔵', '🟡', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=25)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🔴', '🔴', '🟡', '🟢']) != (4, ['🔴', '🔴', '🟡', '🟢'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🔴', '🔴', '🟡', '🟢'])
+?  ^
+
++ (4, ['🔴', '🔴', '🟡', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=26)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (14, ['🟡', '🟡', '🔴', '🔴', '🔴', '🟡', '🟢']) != (7, ['🟡', '🟡', '🔴', '🔴', '🔴', '🟡', '🟢'])
+
+First differing element 0:
+14
+7
+
+- (14, ['🟡', '🟡', '🔴', '🔴', '🔴', '🟡', '🟢'])
+?  ^^
+
++ (7, ['🟡', '🟡', '🔴', '🔴', '🔴', '🟡', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=27)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (4, ['🔵', '🔵']) != (2, ['🔵', '🔵'])
+
+First differing element 0:
+4
+2
+
+- (4, ['🔵', '🔵'])
+?  ^
+
++ (2, ['🔵', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=28)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🟡', '🔵', '🟡', '🔵']) != (4, ['🟡', '🔵', '🟡', '🔵'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🟡', '🔵', '🟡', '🔵'])
+?  ^
+
++ (4, ['🟡', '🔵', '🟡', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=29)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (10, ['🟡', '🔵', '🔴', '🟡', '🔴']) != (5, ['🟡', '🔵', '🔴', '🟡', '🔴'])
+
+First differing element 0:
+10
+5
+
+- (10, ['🟡', '🔵', '🔴', '🟡', '🔴'])
+?  ^^
+
++ (5, ['🟡', '🔵', '🔴', '🟡', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=30)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (2, ['🔴']) != (1, ['🔴'])
+
+First differing element 0:
+2
+1
+
+- (2, ['🔴'])
+?  ^
+
++ (1, ['🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=31)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (4, ['🔵', '🔵']) != (2, ['🔵', '🔵'])
+
+First differing element 0:
+4
+2
+
+- (4, ['🔵', '🔵'])
+?  ^
+
++ (2, ['🔵', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (14, ['🟡', '🟡', '🔵', '🟡', '🔴', '🔵', '🟡']) != (7, ['🟡', '🟡', '🔵', '🟡', '🔴', '🔵', '🟡'])
+
+First differing element 0:
+14
+7
+
+- (14, ['🟡', '🟡', '🔵', '🟡', '🔴', '🔵', '🟡'])
+?  ^^
+
++ (7, ['🟡', '🟡', '🔵', '🟡', '🔴', '🔵', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=33)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (2, ['🟡']) != (1, ['🟡'])
+
+First differing element 0:
+2
+1
+
+- (2, ['🟡'])
+?  ^
+
++ (1, ['🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=34)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (10, ['🟡', '🟢', '🟡', '🟡', '🔵']) != (5, ['🟡', '🟢', '🟡', '🟡', '🔵'])
+
+First differing element 0:
+10
+5
+
+- (10, ['🟡', '🟢', '🟡', '🟡', '🔵'])
+?  ^^
+
++ (5, ['🟡', '🟢', '🟡', '🟡', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=35)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🟢', '🔵', '🔴', '🔴']) != (4, ['🟢', '🔵', '🔴', '🔴'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🟢', '🔵', '🔴', '🔴'])
+?  ^
+
++ (4, ['🟢', '🔵', '🔴', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=36)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (12, ['🔴', '🔴', '🟡', '🔵', '🔴', '🔴']) != (6, ['🔴', '🔴', '🟡', '🔵', '🔴', '🔴'])
+
+First differing element 0:
+12
+6
+
+- (12, ['🔴', '🔴', '🟡', '🔵', '🔴', '🔴'])
+?  ^^
+
++ (6, ['🔴', '🔴', '🟡', '🔵', '🔴', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=37)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (6, ['🔴', '🔴', '🔵']) != (3, ['🔴', '🔴', '🔵'])
+
+First differing element 0:
+6
+3
+
+- (6, ['🔴', '🔴', '🔵'])
+?  ^
+
++ (3, ['🔴', '🔴', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=38)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (14, ['🔴', '🔵', '🔴', '🔴', '🟡', '🟢', '🟢']) != (7, ['🔴', '🔵', '🔴', '🔴', '🟡', '🟢', '🟢'])
+
+First differing element 0:
+14
+7
+
+- (14, ['🔴', '🔵', '🔴', '🔴', '🟡', '🟢', '🟢'])
+?  ^^
+
++ (7, ['🔴', '🔵', '🔴', '🔴', '🟡', '🟢', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=39)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🟢', '🔵', '🟢', '🟡']) != (4, ['🟢', '🔵', '🟢', '🟡'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🟢', '🔵', '🟢', '🟡'])
+?  ^
+
++ (4, ['🟢', '🔵', '🟢', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=40)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (6, ['🟢', '🟡', '🟢']) != (3, ['🟢', '🟡', '🟢'])
+
+First differing element 0:
+6
+3
+
+- (6, ['🟢', '🟡', '🟢'])
+?  ^
+
++ (3, ['🟢', '🟡', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=41)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (4, ['🔴', '🟡']) != (2, ['🔴', '🟡'])
+
+First differing element 0:
+4
+2
+
+- (4, ['🔴', '🟡'])
+?  ^
+
++ (2, ['🔴', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (20, ['🔴', '🔴', '🔵', '🟢', '🔵', '🟢', '🔴', '🔵', '🟢', '🟢']) != (10, ['🔴', '🔴', '🔵', '🟢', '🔵', '🟢', '🔴', '🔵', '🟢', '🟢'])
+
+First differing element 0:
+20
+10
+
+- (20, ['🔴', '🔴', '🔵', '🟢', '🔵', '🟢', '🔴', '🔵', '🟢', '🟢'])
+?  ^
+
++ (10, ['🔴', '🔴', '🔵', '🟢', '🔵', '🟢', '🔴', '🔵', '🟢', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=43)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (6, ['🟡', '🟢', '🔴']) != (3, ['🟡', '🟢', '🔴'])
+
+First differing element 0:
+6
+3
+
+- (6, ['🟡', '🟢', '🔴'])
+?  ^
+
++ (3, ['🟡', '🟢', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=44)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (18, ['🟢', '🔴', '🔵', '🟢', '🔴', '🔴', '🔵', '🟢', '🟢']) != (9, ['🟢', '🔴', '🔵', '🟢', '🔴', '🔴', '🔵', '🟢', '🟢'])
+
+First differing element 0:
+18
+9
+
+- (18, ['🟢', '🔴', '🔵', '🟢', '🔴', '🔴', '🔵', '🟢', '🟢'])
+?  ^^
+
++ (9, ['🟢', '🔴', '🔵', '🟢', '🔴', '🔴', '🔵', '🟢', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=45)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (20, ['🔵', '🟢', '🔵', '🟢', '🟡', '🟢', '🔴', '🔴', '🟡', '🟢']) != (10, ['🔵', '🟢', '🔵', '🟢', '🟡', '🟢', '🔴', '🔴', '🟡', '🟢'])
+
+First differing element 0:
+20
+10
+
+- (20, ['🔵', '🟢', '🔵', '🟢', '🟡', '🟢', '🔴', '🔴', '🟡', '🟢'])
+?  ^
+
++ (10, ['🔵', '🟢', '🔵', '🟢', '🟡', '🟢', '🔴', '🔴', '🟡', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=46)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (2, ['🔴']) != (1, ['🔴'])
+
+First differing element 0:
+2
+1
+
+- (2, ['🔴'])
+?  ^
+
++ (1, ['🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=47)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (12, ['🔵', '🟢', '🔵', '🟡', '🟡', '🔴']) != (6, ['🔵', '🟢', '🔵', '🟡', '🟡', '🔴'])
+
+First differing element 0:
+12
+6
+
+- (12, ['🔵', '🟢', '🔵', '🟡', '🟡', '🔴'])
+?  ^^
+
++ (6, ['🔵', '🟢', '🔵', '🟡', '🟡', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=48)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (4, ['🔴', '🔵']) != (2, ['🔴', '🔵'])
+
+First differing element 0:
+4
+2
+
+- (4, ['🔴', '🔵'])
+?  ^
+
++ (2, ['🔴', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=49)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (18, ['🔴', '🟢', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴']) != (9, ['🔴', '🟢', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+
+First differing element 0:
+18
+9
+
+- (18, ['🔴', '🟢', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+?  ^^
+
++ (9, ['🔴', '🟢', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=50)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (12, ['🔵', '🔵', '🔴', '🟢', '🟡', '🔵']) != (6, ['🔵', '🔵', '🔴', '🟢', '🟡', '🔵'])
+
+First differing element 0:
+12
+6
+
+- (12, ['🔵', '🔵', '🔴', '🟢', '🟡', '🔵'])
+?  ^^
+
++ (6, ['🔵', '🔵', '🔴', '🟢', '🟡', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=51)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🔵', '🔵', '🟡', '🔴']) != (4, ['🔵', '🔵', '🟡', '🔴'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🔵', '🔵', '🟡', '🔴'])
+?  ^
+
++ (4, ['🔵', '🔵', '🟡', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=52)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (6, ['🟢', '🟡', '🔵']) != (3, ['🟢', '🟡', '🔵'])
+
+First differing element 0:
+6
+3
+
+- (6, ['🟢', '🟡', '🔵'])
+?  ^
+
++ (3, ['🟢', '🟡', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=53)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (10, ['🔵', '🔴', '🟡', '🔴', '🟡']) != (5, ['🔵', '🔴', '🟡', '🔴', '🟡'])
+
+First differing element 0:
+10
+5
+
+- (10, ['🔵', '🔴', '🟡', '🔴', '🟡'])
+?  ^^
+
++ (5, ['🔵', '🔴', '🟡', '🔴', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=54)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🔵', '🟡', '🟢', '🟢']) != (4, ['🔵', '🟡', '🟢', '🟢'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🔵', '🟡', '🟢', '🟢'])
+?  ^
+
++ (4, ['🔵', '🟡', '🟢', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=55)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🔵', '🔴', '🔵', '🟡']) != (4, ['🔵', '🔴', '🔵', '🟡'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🔵', '🔴', '🔵', '🟡'])
+?  ^
+
++ (4, ['🔵', '🔴', '🔵', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=56)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (12, ['🟢', '🔴', '🟢', '🟢', '🟡', '🟢']) != (6, ['🟢', '🔴', '🟢', '🟢', '🟡', '🟢'])
+
+First differing element 0:
+12
+6
+
+- (12, ['🟢', '🔴', '🟢', '🟢', '🟡', '🟢'])
+?  ^^
+
++ (6, ['🟢', '🔴', '🟢', '🟢', '🟡', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=57)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (2, ['🔴']) != (1, ['🔴'])
+
+First differing element 0:
+2
+1
+
+- (2, ['🔴'])
+?  ^
+
++ (1, ['🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=58)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (10, ['🔵', '🟢', '🔴', '🔴', '🟡']) != (5, ['🔵', '🟢', '🔴', '🔴', '🟡'])
+
+First differing element 0:
+10
+5
+
+- (10, ['🔵', '🟢', '🔴', '🔴', '🟡'])
+?  ^^
+
++ (5, ['🔵', '🟢', '🔴', '🔴', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=59)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (12, ['🟢', '🟡', '🔴', '🟡', '🔵', '🟢']) != (6, ['🟢', '🟡', '🔴', '🟡', '🔵', '🟢'])
+
+First differing element 0:
+12
+6
+
+- (12, ['🟢', '🟡', '🔴', '🟡', '🔵', '🟢'])
+?  ^^
+
++ (6, ['🟢', '🟡', '🔴', '🟡', '🔵', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=60)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (2, ['🟡']) != (1, ['🟡'])
+
+First differing element 0:
+2
+1
+
+- (2, ['🟡'])
+?  ^
+
++ (1, ['🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=61)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (2, ['🔵']) != (1, ['🔵'])
+
+First differing element 0:
+2
+1
+
+- (2, ['🔵'])
+?  ^
+
++ (1, ['🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=62)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (12, ['🟡', '🔴', '🟢', '🟢', '🔴', '🟢']) != (6, ['🟡', '🔴', '🟢', '🟢', '🔴', '🟢'])
+
+First differing element 0:
+12
+6
+
+- (12, ['🟡', '🔴', '🟢', '🟢', '🔴', '🟢'])
+?  ^^
+
++ (6, ['🟡', '🔴', '🟢', '🟢', '🔴', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=63)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (18, ['🟢', '🟡', '🟢', '🟡', '🟢', '🔵', '🔵', '🟡', '🟡']) != (9, ['🟢', '🟡', '🟢', '🟡', '🟢', '🔵', '🔵', '🟡', '🟡'])
+
+First differing element 0:
+18
+9
+
+- (18, ['🟢', '🟡', '🟢', '🟡', '🟢', '🔵', '🔵', '🟡', '🟡'])
+?  ^^
+
++ (9, ['🟢', '🟡', '🟢', '🟡', '🟢', '🔵', '🔵', '🟡', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=64)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (6, ['🟢', '🟡', '🔴']) != (3, ['🟢', '🟡', '🔴'])
+
+First differing element 0:
+6
+3
+
+- (6, ['🟢', '🟡', '🔴'])
+?  ^
+
++ (3, ['🟢', '🟡', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=65)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (10, ['🟢', '🔵', '🟡', '🟢', '🟡']) != (5, ['🟢', '🔵', '🟡', '🟢', '🟡'])
+
+First differing element 0:
+10
+5
+
+- (10, ['🟢', '🔵', '🟡', '🟢', '🟡'])
+?  ^^
+
++ (5, ['🟢', '🔵', '🟡', '🟢', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=66)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (16, ['🟡', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴']) != (8, ['🟡', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+
+First differing element 0:
+16
+8
+
+- (16, ['🟡', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+?  ^^
+
++ (8, ['🟡', '🔵', '🟡', '🔵', '🔴', '🟢', '🟢', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=67)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🟢', '🔵', '🔵', '🔵']) != (4, ['🟢', '🔵', '🔵', '🔵'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🟢', '🔵', '🔵', '🔵'])
+?  ^
+
++ (4, ['🟢', '🔵', '🔵', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=68)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (2, ['🔴']) != (1, ['🔴'])
+
+First differing element 0:
+2
+1
+
+- (2, ['🔴'])
+?  ^
+
++ (1, ['🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=69)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🟡', '🔴', '🟡', '🟡']) != (4, ['🟡', '🔴', '🟡', '🟡'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🟡', '🔴', '🟡', '🟡'])
+?  ^
+
++ (4, ['🟡', '🔴', '🟡', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=70)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (20, ['🔵', '🟡', '🟡', '🟡', '🔵', '🔵', '🔴', '🔴', '🟡', '🔵']) != (10, ['🔵', '🟡', '🟡', '🟡', '🔵', '🔵', '🔴', '🔴', '🟡', '🔵'])
+
+First differing element 0:
+20
+10
+
+- (20, ['🔵', '🟡', '🟡', '🟡', '🔵', '🔵', '🔴', '🔴', '🟡', '🔵'])
+?  ^
+
++ (10, ['🔵', '🟡', '🟡', '🟡', '🔵', '🔵', '🔴', '🔴', '🟡', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=71)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (6, ['🟡', '🔴', '🔵']) != (3, ['🟡', '🔴', '🔵'])
+
+First differing element 0:
+6
+3
+
+- (6, ['🟡', '🔴', '🔵'])
+?  ^
+
++ (3, ['🟡', '🔴', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=72)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (4, ['🟡', '🔵']) != (2, ['🟡', '🔵'])
+
+First differing element 0:
+4
+2
+
+- (4, ['🟡', '🔵'])
+?  ^
+
++ (2, ['🟡', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=73)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (16, ['🟢', '🟡', '🟡', '🟡', '🔵', '🟡', '🟡', '🟢']) != (8, ['🟢', '🟡', '🟡', '🟡', '🔵', '🟡', '🟡', '🟢'])
+
+First differing element 0:
+16
+8
+
+- (16, ['🟢', '🟡', '🟡', '🟡', '🔵', '🟡', '🟡', '🟢'])
+?  ^^
+
++ (8, ['🟢', '🟡', '🟡', '🟡', '🔵', '🟡', '🟡', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=74)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🟢', '🟡', '🔵', '🟢']) != (4, ['🟢', '🟡', '🔵', '🟢'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🟢', '🟡', '🔵', '🟢'])
+?  ^
+
++ (4, ['🟢', '🟡', '🔵', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=75)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (16, ['🔴', '🟢', '🔵', '🟢', '🟢', '🟢', '🔴', '🔵']) != (8, ['🔴', '🟢', '🔵', '🟢', '🟢', '🟢', '🔴', '🔵'])
+
+First differing element 0:
+16
+8
+
+- (16, ['🔴', '🟢', '🔵', '🟢', '🟢', '🟢', '🔴', '🔵'])
+?  ^^
+
++ (8, ['🔴', '🟢', '🔵', '🟢', '🟢', '🟢', '🔴', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=76)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (6, ['🔵', '🟡', '🔵']) != (3, ['🔵', '🟡', '🔵'])
+
+First differing element 0:
+6
+3
+
+- (6, ['🔵', '🟡', '🔵'])
+?  ^
+
++ (3, ['🔵', '🟡', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=77)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🔴', '🟡', '🟡', '🟢']) != (4, ['🔴', '🟡', '🟡', '🟢'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🔴', '🟡', '🟡', '🟢'])
+?  ^
+
++ (4, ['🔴', '🟡', '🟡', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=78)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (18, ['🟡', '🟡', '🔴', '🔵', '🟡', '🟡', '🔴', '🟡', '🟡']) != (9, ['🟡', '🟡', '🔴', '🔵', '🟡', '🟡', '🔴', '🟡', '🟡'])
+
+First differing element 0:
+18
+9
+
+- (18, ['🟡', '🟡', '🔴', '🔵', '🟡', '🟡', '🔴', '🟡', '🟡'])
+?  ^^
+
++ (9, ['🟡', '🟡', '🔴', '🔵', '🟡', '🟡', '🔴', '🟡', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=79)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (2, ['🟢']) != (1, ['🟢'])
+
+First differing element 0:
+2
+1
+
+- (2, ['🟢'])
+?  ^
+
++ (1, ['🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=80)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (10, ['🟡', '🟡', '🔵', '🟡', '🔵']) != (5, ['🟡', '🟡', '🔵', '🟡', '🔵'])
+
+First differing element 0:
+10
+5
+
+- (10, ['🟡', '🟡', '🔵', '🟡', '🔵'])
+?  ^^
+
++ (5, ['🟡', '🟡', '🔵', '🟡', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=81)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (10, ['🟡', '🟡', '🔴', '🟡', '🟢']) != (5, ['🟡', '🟡', '🔴', '🟡', '🟢'])
+
+First differing element 0:
+10
+5
+
+- (10, ['🟡', '🟡', '🔴', '🟡', '🟢'])
+?  ^^
+
++ (5, ['🟡', '🟡', '🔴', '🟡', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=82)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (14, ['🔵', '🟡', '🔵', '🔴', '🟡', '🔴', '🔴']) != (7, ['🔵', '🟡', '🔵', '🔴', '🟡', '🔴', '🔴'])
+
+First differing element 0:
+14
+7
+
+- (14, ['🔵', '🟡', '🔵', '🔴', '🟡', '🔴', '🔴'])
+?  ^^
+
++ (7, ['🔵', '🟡', '🔵', '🔴', '🟡', '🔴', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=83)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (14, ['🔵', '🟡', '🔵', '🔴', '🟢', '🟡', '🟢']) != (7, ['🔵', '🟡', '🔵', '🔴', '🟢', '🟡', '🟢'])
+
+First differing element 0:
+14
+7
+
+- (14, ['🔵', '🟡', '🔵', '🔴', '🟢', '🟡', '🟢'])
+?  ^^
+
++ (7, ['🔵', '🟡', '🔵', '🔴', '🟢', '🟡', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=84)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🟡', '🟢', '🟢', '🟡']) != (4, ['🟡', '🟢', '🟢', '🟡'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🟡', '🟢', '🟢', '🟡'])
+?  ^
+
++ (4, ['🟡', '🟢', '🟢', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=85)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (10, ['🟡', '🟢', '🔴', '🟡', '🔴']) != (5, ['🟡', '🟢', '🔴', '🟡', '🔴'])
+
+First differing element 0:
+10
+5
+
+- (10, ['🟡', '🟢', '🔴', '🟡', '🔴'])
+?  ^^
+
++ (5, ['🟡', '🟢', '🔴', '🟡', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=86)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (18, ['🔴', '🟢', '🔵', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴']) != (9, ['🔴', '🟢', '🔵', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴'])
+
+First differing element 0:
+18
+9
+
+- (18, ['🔴', '🟢', '🔵', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴'])
+?  ^^
+
++ (9, ['🔴', '🟢', '🔵', '🔴', '🔴', '🔴', '🔵', '🔵', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=87)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (20, ['🔵', '🔵', '🔵', '🟡', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵']) != (10, ['🔵', '🔵', '🔵', '🟡', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵'])
+
+First differing element 0:
+20
+10
+
+- (20, ['🔵', '🔵', '🔵', '🟡', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵'])
+?  ^
+
++ (10, ['🔵', '🔵', '🔵', '🟡', '🔴', '🔵', '🟡', '🟢', '🟢', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=88)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (20, ['🔴', '🔵', '🟢', '🔴', '🔴', '🟢', '🟡', '🟡', '🔵', '🔴']) != (10, ['🔴', '🔵', '🟢', '🔴', '🔴', '🟢', '🟡', '🟡', '🔵', '🔴'])
+
+First differing element 0:
+20
+10
+
+- (20, ['🔴', '🔵', '🟢', '🔴', '🔴', '🟢', '🟡', '🟡', '🔵', '🔴'])
+?  ^
+
++ (10, ['🔴', '🔵', '🟢', '🔴', '🔴', '🟢', '🟡', '🟡', '🔵', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=89)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (20, ['🔵', '🔴', '🟢', '🔴', '🔴', '🟢', '🟡', '🟢', '🔴', '🟢']) != (10, ['🔵', '🔴', '🟢', '🔴', '🔴', '🟢', '🟡', '🟢', '🔴', '🟢'])
+
+First differing element 0:
+20
+10
+
+- (20, ['🔵', '🔴', '🟢', '🔴', '🔴', '🟢', '🟡', '🟢', '🔴', '🟢'])
+?  ^
+
++ (10, ['🔵', '🔴', '🟢', '🔴', '🔴', '🟢', '🟡', '🟢', '🔴', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=90)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (2, ['🟡']) != (1, ['🟡'])
+
+First differing element 0:
+2
+1
+
+- (2, ['🟡'])
+?  ^
+
++ (1, ['🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=91)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (16, ['🔴', '🟡', '🟢', '🟡', '🔵', '🟡', '🔵', '🟢']) != (8, ['🔴', '🟡', '🟢', '🟡', '🔵', '🟡', '🔵', '🟢'])
+
+First differing element 0:
+16
+8
+
+- (16, ['🔴', '🟡', '🟢', '🟡', '🔵', '🟡', '🔵', '🟢'])
+?  ^^
+
++ (8, ['🔴', '🟡', '🟢', '🟡', '🔵', '🟡', '🔵', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=92)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (20, ['🟡', '🟡', '🟡', '🟢', '🟢', '🔵', '🔴', '🟢', '🟡', '🔵']) != (10, ['🟡', '🟡', '🟡', '🟢', '🟢', '🔵', '🔴', '🟢', '🟡', '🔵'])
+
+First differing element 0:
+20
+10
+
+- (20, ['🟡', '🟡', '🟡', '🟢', '🟢', '🔵', '🔴', '🟢', '🟡', '🔵'])
+?  ^
+
++ (10, ['🟡', '🟡', '🟡', '🟢', '🟢', '🔵', '🔴', '🟢', '🟡', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=93)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (16, ['🟡', '🟢', '🔴', '🟡', '🟢', '🔵', '🟡', '🔵']) != (8, ['🟡', '🟢', '🔴', '🟡', '🟢', '🔵', '🟡', '🔵'])
+
+First differing element 0:
+16
+8
+
+- (16, ['🟡', '🟢', '🔴', '🟡', '🟢', '🔵', '🟡', '🔵'])
+?  ^^
+
++ (8, ['🟡', '🟢', '🔴', '🟡', '🟢', '🔵', '🟡', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=94)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (12, ['🟢', '🟢', '🟢', '🟢', '🔴', '🔵']) != (6, ['🟢', '🟢', '🟢', '🟢', '🔴', '🔵'])
+
+First differing element 0:
+12
+6
+
+- (12, ['🟢', '🟢', '🟢', '🟢', '🔴', '🔵'])
+?  ^^
+
++ (6, ['🟢', '🟢', '🟢', '🟢', '🔴', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=95)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (4, ['🔵', '🟡']) != (2, ['🔵', '🟡'])
+
+First differing element 0:
+4
+2
+
+- (4, ['🔵', '🟡'])
+?  ^
+
++ (2, ['🔵', '🟡'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=96)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (16, ['🔵', '🟡', '🟡', '🟡', '🔴', '🔴', '🟢', '🔵']) != (8, ['🔵', '🟡', '🟡', '🟡', '🔴', '🔴', '🟢', '🔵'])
+
+First differing element 0:
+16
+8
+
+- (16, ['🔵', '🟡', '🟡', '🟡', '🔴', '🔴', '🟢', '🔵'])
+?  ^^
+
++ (8, ['🔵', '🟡', '🟡', '🟡', '🔴', '🔴', '🟢', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=97)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (14, ['🔵', '🟢', '🟢', '🟡', '🟢', '🟡', '🟢']) != (7, ['🔵', '🟢', '🟢', '🟡', '🟢', '🟡', '🟢'])
+
+First differing element 0:
+14
+7
+
+- (14, ['🔵', '🟢', '🟢', '🟡', '🟢', '🟡', '🟢'])
+?  ^^
+
++ (7, ['🔵', '🟢', '🟢', '🟡', '🟢', '🟡', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=98)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (12, ['🟡', '🟢', '🟢', '🟢', '🔵', '🔴']) != (6, ['🟡', '🟢', '🟢', '🟢', '🔵', '🔴'])
+
+First differing element 0:
+12
+6
+
+- (12, ['🟡', '🟢', '🟢', '🟢', '🔵', '🔴'])
+?  ^^
+
++ (6, ['🟡', '🟢', '🟢', '🟢', '🔵', '🔴'])
+?  ^
+
+
+======================================================================
+FAIL: test_generated_cases (test_r26_t044.TestSimonInvariant) (case=99)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 171, in test_generated_cases
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (8, ['🟢', '🔴', '🔵', '🔵']) != (4, ['🟢', '🔴', '🔵', '🔵'])
+
+First differing element 0:
+8
+4
+
+- (8, ['🟢', '🔴', '🔵', '🔵'])
+?  ^
+
++ (4, ['🟢', '🔴', '🔵', '🔵'])
+?  ^
+
+
+======================================================================
+FAIL: test_ordinary_case (test_r26_t044.TestSimonInvariant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 132, in test_ordinary_case
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (6, ['🔴', '🔵', '🟢']) != (3, ['🔴', '🔵', '🟢'])
+
+First differing element 0:
+6
+3
+
+- (6, ['🔴', '🔵', '🟢'])
+?  ^
+
++ (3, ['🔴', '🔵', '🟢'])
+?  ^
+
+
+======================================================================
+FAIL: test_smallest_case (test_r26_t044.TestSimonInvariant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 124, in test_smallest_case
+    self.check_case(
+  File "/Users/parikshitmalik/Desktop/python-mini-project/tests/test_r26_t044.py", line 99, in check_case
+    self.assertEqual(
+AssertionError: Tuples differ: (2, ['🔴']) != (1, ['🔴'])
+
+First differing element 0:
+2
+1
+
+- (2, ['🔴'])
+?  ^
+
++ (1, ['🔴'])
+?  ^
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.143s
+
+FAILED (failures=102)
+
+Mutation detected: True

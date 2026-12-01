@@ -13,6 +13,17 @@ from utils.banners import print_game_over_banner
 
 
 def main():
+    """Run the Simon Says memory game.
+
+    Invariant: the sequence length equals the round
+    number after a new color is appended.
+
+    Colors remain in their original insertion order.
+    Each round adds exactly one color.
+    
+    If round n is failed, n - 1 rounds are completed.
+    The function returns None when the player exits.
+    """
     global color_map, display_speed, emoji, game_over, i, new_emoji, play_again, player_input, player_sequence, replay_choice, round_number, sequence, valid_input
     print("🎮 Simon Says - Memory Sequence Game! 🎮")
     print("Watch the sequence and repeat it correctly!")
