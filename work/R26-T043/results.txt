@@ -1,0 +1,11 @@
+
+test_complex_roots (test_r26_t043.TestQuadratic) ... ok
+test_known_roots (test_r26_t043.TestQuadratic) ... ok
+test_ordinary_case (test_r26_t043.TestQuadratic) ... ok
+test_zero_coefficient (test_r26_t043.TestQuadratic) ... ok
+test_zero_roots (test_r26_t043.TestQuadratic) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

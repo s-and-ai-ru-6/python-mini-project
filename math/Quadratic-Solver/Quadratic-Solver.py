@@ -10,8 +10,15 @@ else:
     sys.path.append(os.path.abspath(os.getcwd()))
 from utils.validation import get_non_empty_string
 
-def solve_quadratic(a: float, b: float, c: float) -> tuple[str, complex | float, complex | float, float]:
+# def solve_quadratic(a: float, b: float, c: float) -> tuple[str, complex | float, complex | float, float]:
+def solve_quadratic(a: float, b: float, c: float) -> tuple:   
     """Solve the quadratic equation ax^2 + bx + c = 0."""
+    """Solve ax^2 + bx + c = 0.
+    The leading coefficient a must be nonzero.
+    For example, coefficients (1, -5, 6) correspond
+    to (x - 2)(x - 3), with roots 2 and 3.
+    The discriminant is 1 and both roots are real.
+    """
     if a == 0:
         raise ValueError("Not a quadratic equation (a cannot be 0)!")
     d = (b ** 2) - (4 * a * c)
